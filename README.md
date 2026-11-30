@@ -127,4 +127,8 @@ paired transverse intervention의 exact Aer 전수 atlas는 한쪽 pulse와 $Z$�
 
 [사전 프로토콜](notes/research_protocol27b_twirl_shots_2026-11-13.md)과 분석 코드를 데이터 취득 전에 커밋한 뒤, 528,482,304회 준비의 Aer 실험을 수행했다. [결과](notes/research_result27b_twirl_shots_2026-11-13.md)는 사전 예측 12개와 보조 예측 3개 모두 통과다. 부호를 뒤집으면 대비가 반전되고, twirl을 하면 대비가 사라지며, 켤레 영은 세 조건 모두에서 유지되었다. 버린 twirl 기록을 다시 쓰면 간섭이 회수된다(탐색 결과). [코드](src/relational_atlas_i01/holdout/qiskit_rank_holdout27b_twirl_shots.py), [원자료](results/qiskit_rank_holdout27b_twirl_shots.json).
 
-현재 전체 회귀 테스트는 `scripts/test.py`에서 171개 통과한다(2026-11-13).
+## I01 본연구 28: 잡음 아래 twirl on/off (2026-11-30)
+
+[28a 정확 계산](notes/research_result28a_noisy_twirl_2026-11-30.md)은 amplitude damping, phase damping, 읽기 오류와 그 조합(p≤0.03)을 넣은 13개 시나리오 모두에서 판별 구조가 유지됨을 보였다. 사전 판정 5개가 모두 통과했다. 사전 규칙이 고른 조합 잡음 p=0.03에서 [28b 유한 샷](notes/research_result28b_noisy_twirl_shots_2026-11-30.md)(528,482,304회 준비)을 실행했고, 사전 예측 12개와 보조 예측 3개가 모두 통과했다. 26단계 코드 보존 회로로의 확장은 [인수인계 문서](notes/handoff_stage26_code_preserving_extension_2026-11-30.md)를 보면 된다.
+
+현재 전체 회귀 테스트는 `scripts/test.py`에서 184개 통과한다(2026-11-30).

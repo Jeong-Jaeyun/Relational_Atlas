@@ -123,6 +123,8 @@ Before acquisition we froze a protocol (git \texttt{316f0f1}) and the analysis c
 
 All six positive predictions passed the family threshold $0.05/6$. Sign dependence gave $\chi^2_3=624.8$, $182.2$ and $547.0$, and the coherent-versus-twirl change gave $77.1$--$127.4$ ($p\le10^{-16}$). The six null predictions, judged at the nominal 0.05, also passed: twirled allowed classes $p=0.66$, $0.28$, $0.22$; conjugate class $p=0.81$, $0.29$, $0.056$. The observed difference vectors had a positive inner product with the exact interference vector for every class, and the 36 standardized residuals against the exact model gave $\sum z^2=43.3$. Exploratorily, re-using the discarded twirl record recovered the interference ($\chi^2_3=92$--$338$). Within this toy circuit, the interference account therefore survives its first falsifiable finite-shot test.
 
+\textbf{Under noise (stages 28a--28b, added 30 November 2026).} An exact density-matrix scan covered amplitude damping, phase damping, readout flips and their combination at $p\le0.03$. In every case the positive tests kept $\Lambda\ge25.3$ at this budget and the null tests stayed at $\Lambda\le0.087$. Phase damping left the twirled contrast at $8.4\times10^{-10}$ and the conjugate null at $3\times10^{-17}$, as the lemma requires. A preregistered rule selected the combined channel at $p=0.03$ for a finite-shot repeat (528,482,304 density-matrix preparations). All 12 predictions and 3 secondary checks again passed: positive $\chi^2_3=30$--$442$, null $p=0.11$--$0.99$. Post hoc, return-only twirling removes the amplitude-damping leakage but not the readout leakage, which needs both pulses twirled.
+
 \section*{Reproducibility}
 The stage-27a protocol was committed before its code (git \texttt{406b27d}); the results are in \texttt{f3337ee}. For stage 27b, the protocol (\texttt{316f0f1}) and the analysis code (\texttt{5f8b8cd}) both precede acquisition.
 \begin{itemize}\itemsep0pt
@@ -130,7 +132,9 @@ The stage-27a protocol was committed before its code (git \texttt{406b27d}); the
 \item Stage-27b result: \texttt{notes/research\_result27b\_twirl\_shots\_2026-11-13.md}.
 \item Literature review: \texttt{notes/literature\_review\_2026-11-13.md}.
 \item Stage-27a result: \texttt{notes/research\_result27a\_exact\_design\_2026-11-13.md}.
-\item Regression: \texttt{python scripts/test.py} (171 tests).
+\item Stage-28a result: \texttt{notes/research\_result28a\_noisy\_twirl\_2026-11-30.md}.
+\item Stage-28b result: \texttt{notes/research\_result28b\_noisy\_twirl\_shots\_2026-11-30.md}.
+\item Regression: \texttt{python scripts/test.py} (184 tests).
 \end{itemize}
 
 \begin{thebibliography}{99}\small\itemsep0pt

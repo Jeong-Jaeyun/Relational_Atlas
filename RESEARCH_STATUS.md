@@ -139,3 +139,19 @@ Qiskit 2.4.2/Aer 0.17.2 첫 회로 연구는 [LaTeX 노트](notes/why_three_qisk
 - 탐색 결과: 버린 twirl 기록을 다시 쓰면 간섭이 회수된다(χ²₃ = 92–338).
 
 수정 원고에 이 결과를 반영했다. 전체 회귀 테스트 171개 통과.
+
+## 2026-11-30 본연구 28a·28b: 잡음 아래 twirl on/off
+
+**28a (정확 계산).** [사전 프로토콜](notes/research_protocol28a_noisy_twirl_2026-11-30.md)(`35eb334`)의 13개 시나리오를 계산했다: 이상 회로와, amplitude damping·phase damping·읽기 오류 및 그 조합을 p=0.001/0.01/0.03으로 넣은 경우. [결과](notes/research_result28a_noisy_twirl_2026-11-30.md)는 사전 판정 5개 모두 통과다.
+- 양성 검정의 최소 Λ는 25.3, 영 예측의 최대 Λ는 0.087이다.
+- phase damping 아래 twirl 후 대비는 8.4×10⁻¹⁰, 켤레 대비는 3×10⁻¹⁷이다.
+- 사후 관찰: 복귀 부호만 twirl해도 amplitude damping 누출은 완전히 사라진다. 읽기 오류 누출은 두 펄스를 모두 twirl해야 사라진다.
+
+**28b (유한 샷).** 28a의 사전 규칙이 고른 COMB_0.030에서 27b 검정군을 다시 실행했다. [사전 프로토콜](notes/research_protocol28b_noisy_twirl_shots_2026-11-30.md)(`0f2100f`)과 분석 코드(`8c93dac`)는 취득 전에 커밋했다. [결과](notes/research_result28b_noisy_twirl_shots_2026-11-30.md):
+- 528,482,304회 준비, 밀도행렬 Aer.
+- 구현 점검(z=0.47)과 보정 감사를 통과했다.
+- **사전 예측 12개와 보조 예측 3개가 모두 통과했다.** 양성 χ²₃ = 30–442(가장 약한 W2는 p=1.3×10⁻⁶), 영 예측 p = 0.11–0.99.
+
+**실행 효율.** 27b–28b는 회로를 하나씩 순서대로 실행해 사실상 코어 하나만 썼다. 회로별 시드를 유지한 프로세스 풀 도구 `holdout/_parallel_shots.py`를 추가했고, 27b 저장 계수를 비트 단위로 재현하는 것을 확인했다.
+
+**인수인계.** 26단계 코드 보존 회로를 확장하는 방법은 [인수인계 문서](notes/handoff_stage26_code_preserving_extension_2026-11-30.md)에 정리했다. 설계 수치는 [scripts/scout_code_preserving_design.py](scripts/scout_code_preserving_design.py)로 재현한다. 전체 회귀 테스트 184개 통과.
