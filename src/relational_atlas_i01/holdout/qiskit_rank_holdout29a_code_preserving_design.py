@@ -224,8 +224,9 @@ def multinomial_events(shots: int, probabilities: np.ndarray, seed: int) -> np.n
     return np.random.default_rng(seed).multinomial(shots, probabilities)
 
 
-def pilot_statistics(raw: dict, aer: dict) -> dict:
-    expected = PILOT_SHOTS * np.concatenate([table.reshape(-1, len(EVENTS)) for table in aer.values()])
+def pilot_statistics(raw: dict, aer: dict, shots_per_cell: int = PILOT_SHOTS) -> dict:
+    expected = shots_per_cell * np.concatenate([table.reshape(-1, len(EVENTS))
+                                                for table in aer.values()])
     observed = {method: np.concatenate([np.asarray(tables[name]).reshape(-1, len(EVENTS))
                                         for name in aer]) for method, tables in raw.items()}
     pooled_expected = (observed["aer"] + observed["multinomial"]) / 2
@@ -247,7 +248,9 @@ def pilot_statistics(raw: dict, aer: dict) -> dict:
                                             pooled_expected.min())}
 
 
-def sampler_pilot(angle: float, workers: int, joint, readout, aer: dict) -> dict:
+def sampler_pilot(angle: float, workers: int, joint, readout, aer: dict, *,
+                  shots_per_cell: int = PILOT_SHOTS, aer_seed: int = PILOT_AER_SEED,
+                  multinomial_seed: int = PILOT_MULTINOMIAL_SEED) -> dict:
     raw = {"aer": {}, "multinomial": {}}
     settings = list(graph.settings(N))
     for class_index, (name, _, source, return_) in enumerate(CLASSES):
@@ -260,19 +263,19 @@ def sampler_pilot(angle: float, workers: int, joint, readout, aer: dict) -> dict
                 seed_args = (class_index, 0, label, block, axis, sign_index)
                 circuit = readout_circuit(joint, readout, source, return_, angles, sign, angle)
                 circuit.measure_all()
-                jobs.append((circuit, PILOT_SHOTS, family.seed_for(PILOT_AER_SEED, *seed_args),
+                jobs.append((circuit, shots_per_cell, family.seed_for(aer_seed, *seed_args),
                              "statevector", None))
                 cells.append(cell)
                 sampled[cell] = multinomial_events(
-                    PILOT_SHOTS, aer[name][cell], family.seed_for(PILOT_MULTINOMIAL_SEED, *seed_args))
+                    shots_per_cell, aer[name][cell], family.seed_for(multinomial_seed, *seed_args))
         for cell, (zero, clock) in zip(cells, run_jobs(jobs, workers, clock_bits=CLOCK), strict=True):
-            trials[cell] = zero, clock - zero, PILOT_SHOTS - clock
+            trials[cell] = zero, clock - zero, shots_per_cell - clock
         raw["aer"][name], raw["multinomial"][name] = trials.tolist(), sampled.tolist()
         print(f"sampler pilot completed {name}", flush=True)
-    checks = pilot_statistics(raw, aer)
-    return {"shots_per_signed_cell_per_method": PILOT_SHOTS,
-            "simulated_shots_per_method": PILOT_SHOTS * len(CLASSES) * len(SIGNS) * math.prod(SHAPE),
-            "aer_seed_base": PILOT_AER_SEED, "multinomial_seed_base": PILOT_MULTINOMIAL_SEED,
+    checks = pilot_statistics(raw, aer, shots_per_cell)
+    return {"shots_per_signed_cell_per_method": shots_per_cell,
+            "simulated_shots_per_method": shots_per_cell * len(CLASSES) * len(SIGNS) * math.prod(SHAPE),
+            "aer_seed_base": aer_seed, "multinomial_seed_base": multinomial_seed,
             "pvalue_threshold": PILOT_LEVEL, "raw_category_counts": raw, "criteria": checks,
             "passed": all(check["passed"] for check in checks.values())}
 
