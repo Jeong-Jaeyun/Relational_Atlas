@@ -81,7 +81,13 @@ def weak_null_test(first: np.ndarray, second: np.ndarray,
                 np.abs((fitted_second - fitted_first) @ weights)))}
 
 
-def analyze_raw(raw: dict, bootstraps: int, seed: int) -> dict:
+def analyze_raw(raw: dict, bootstraps: int, seed: int, test=None,
+                protocol: str | None = None) -> dict:
+    """Apply a weak-null *test* (default: this stage's) to the stage-3 raw table.
+
+    Stage 4b reuses this loop with its boundary-preserving test and protocol.
+    """
+    test_function = weak_null_test if test is None else test
     counts = np.asarray(raw["raw_zero_counts"], dtype=int)
     exact = np.asarray(raw["exact_zero_probabilities"], dtype=float)
     if counts.shape != (2, 2, 2, 2, 3, 7):
@@ -98,17 +104,17 @@ def analyze_raw(raw: dict, bootstraps: int, seed: int) -> dict:
                 second = counts[dist_index, physical, tau_index, 1]
                 exact_delta = (exact[physical, tau_index, 1] -
                                exact[physical, tau_index, 0]) @ weights
-                test = weak_null_test(first, second, shots_by_label,
-                                      bootstraps, rng)
+                result = test_function(first, second, shots_by_label,
+                                       bootstraps, rng)
                 rows.append({"label_distribution": distribution,
                              "physical_P_zero": bool(physical),
                              "tau_over_pi": tau / math.pi,
                              "exact_axis_pooled_differences": exact_delta.tolist(),
                              "exact_max_pooled_probability_difference":
                                  float(np.max(np.abs(exact_delta))),
-                             "test": test})
+                             "test": result})
     threshold = 0.05 / len(rows)
-    return {"protocol": PROTOCOL,
+    return {"protocol": PROTOCOL if protocol is None else protocol,
             "familywise_tests": len(rows),
             "familywise_bonferroni_threshold": threshold,
             "rows": rows,

@@ -114,7 +114,8 @@ $$\langle r|D_bUD_a|w\rangle+\sigma s^2\langle r|G_bUG_a|w\rangle,\qquad D=I+(c-
 | `..._25_invalid_extension.py` | `classes(cutoff)`, `phase_diagonal(n, cutoff, angles, extension)`, `joint_preparation` |
 | `..._26_physical_access.py` | `analytic_probability(prepared, reference, phases, source, return_, cutoff, clock, angle)` (diagonal·transfer 항 반환), `code_preserving_rx`, `aer_circuit`, `valid_code_indices`, `invalid_mass`, `enumerate_counts` |
 | `..._27a_exact_design.py` | `signed_physical` (부호 포함 희소식), `physical_circuit`·`aer_physical` (부호 포함 Aer 회로), 그리고 cutoff-1 쪽 `insert_at_barriers`, `pulses`, `merge_slots` |
-| `..._27b_twirl_shots.py` | 유한 샷 파이프라인 전체: `contrast(counts, shots, weights)`, `wald`, `exact_contrast`, 보정 감사 `calibration`, 체크포인트 취득 `acquire`, 분석 `analyze`, 시드 규칙 `seed_for` |
+| `holdout/_twirl_family.py` | **유한 샷 파이프라인 전체 (공용)**: 검정군 `POSITIVE`·`NULLS`, `contrast(counts, shots, weights)`, `wald`, `exact_contrast`, `split_table(seed)`, `seed_for(base, ...)`, 보정 감사 `calibration(exact, seed)`, 병렬 체크포인트 취득 `acquire(build=..., method=..., noise_model=..., ...)`, 분석 `analyze(..., direction_reference=...)`. 단, 예산(`SHOTS_PER_LABEL`)과 설정 격자는 cutoff-1 회로 기준이므로, 코드 보존 회로(L=7, 시계 4비트)에 쓰려면 격자와 예산을 매개변수로 빼는 작업이 먼저 필요하다 |
+| `..._27b_twirl_shots.py` | 단계 정의의 본보기: 회로 생성(`build_circuit`), 시드, 정확 모형, 동결 Λ. 공용 함수 이름도 다시 내보낸다 |
 | `..._28a_noisy_twirl.py` | 잡음 시나리오 삽입(`error_slots`, `signed_pulses`), 밀도행렬 격자, 시나리오별 Λ 평가(`pair_lambda`, `single_lambda`) |
 | `..._28b_noisy_twirl_shots.py` | 잡음이 있는 유한 샷 파이프라인: 정확 잡음 모형 묶음 계산, 구현 점검(`implementation_gate`), Aer `ReadoutError` 모형 |
 | `holdout/_parallel_shots.py` | `run_jobs([(circuit, shots, seed, method, noise_model), ...], processes)`: 회로별 시드를 유지한 프로세스 풀 실행. 순차 실행과 결과가 같은지 `tests/test_parallel_shots.py`에서 확인한다 |

@@ -19,7 +19,6 @@ import numpy as np
 from qiskit_aer import AerSimulator
 
 from relational_atlas_i01.phase_reference import qiskit_clock_anchor_intervention as clock
-from relational_atlas_i01.phase_reference import qiskit_phase_anchor_audit as anchor
 from relational_atlas_i01.phase_reference import qiskit_phase_label_intervention as labels
 
 

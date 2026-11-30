@@ -67,6 +67,28 @@ class SavedResultTests(unittest.TestCase):
                     self.saved["analysis"]["positive_family"][test]["wald_chi_square_df3"],
                     places=9)
 
+    def test_shared_analysis_reproduces_the_count_based_record(self):
+        # Guards the _twirl_family refactor without the slow exact noisy model
+        # (its full reproduction, exact fields included, was checked once when
+        # the refactor was made).  A placeholder exact model only affects the
+        # exact-derived fields, which are not compared here.
+        placeholder = {name: {c: np.full((2, study.N, study.LABELS), 0.5)
+                              for c in stage27b.CONDITIONS}
+                       for name, _, _ in study.CLASSES}
+        analysis = study.family.analyze(
+            self.saved["tables"], placeholder, self.saved["calibration"],
+            bootstrap_seed=study.BOOTSTRAP_SEED,
+            direction_reference={name: np.ones(3) for name in stage27b.ALLOWED})
+        stored = self.saved["analysis"]
+        for test, row in stored["positive_family"].items():
+            with self.subTest(positive=test):
+                for key in ("wald_chi_square_df3", "pvalue", "observed_difference", "passed"):
+                    self.assertEqual(analysis["positive_family"][test][key], row[key])
+        for test, row in stored["null_predictions"].items():
+            with self.subTest(null=test):
+                for key in ("weak_null_bootstrap_pvalue", "observed_contrast", "passed"):
+                    self.assertEqual(analysis["null_predictions"][test][key], row[key])
+
     def test_gate_and_calibration_recorded(self):
         self.assertTrue(self.saved["implementation_gate"]["passed"])
         self.assertIn("comparison_passed", self.saved["calibration"])

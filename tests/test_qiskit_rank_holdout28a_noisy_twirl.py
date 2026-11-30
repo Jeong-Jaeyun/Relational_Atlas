@@ -1,7 +1,6 @@
 """Checks for the stage-28a exact noisy twirl scan."""
 
 import json
-import math
 import unittest
 
 import numpy as np

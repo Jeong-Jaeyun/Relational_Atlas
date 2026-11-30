@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 from relational_atlas_i01.paths import PROJECT_ROOT
 
 import numpy as np
@@ -101,40 +100,9 @@ def weak_null_test(first: np.ndarray, second: np.ndarray,
 
 
 def analyze_raw(raw: dict, bootstraps: int, seed: int) -> dict:
-    counts = np.asarray(raw["raw_zero_counts"], dtype=int)
-    exact = np.asarray(raw["exact_zero_probabilities"], dtype=float)
-    if counts.shape != (2, 2, 2, 2, 3, 7):
-        raise ValueError("unexpected raw count shape")
-    rng = np.random.default_rng(seed)
-    rows = []
-    for dist_index, distribution in enumerate(acquisition.DISTRIBUTIONS):
-        shots_by_label = np.asarray(raw["shot_allocations"][distribution],
-                                    dtype=int)
-        weights = shots_by_label / shots_by_label.sum()
-        for physical in (0, 1):
-            for tau_index, tau in enumerate(acquisition.TAUS):
-                first = counts[dist_index, physical, tau_index, 0]
-                second = counts[dist_index, physical, tau_index, 1]
-                exact_delta = (exact[physical, tau_index, 1] -
-                               exact[physical, tau_index, 0]) @ weights
-                test = weak_null_test(first, second, shots_by_label,
-                                      bootstraps, rng)
-                rows.append({"label_distribution": distribution,
-                             "physical_P_zero": bool(physical),
-                             "tau_over_pi": tau / math.pi,
-                             "exact_axis_pooled_differences": exact_delta.tolist(),
-                             "exact_max_pooled_probability_difference":
-                                 float(np.max(np.abs(exact_delta))),
-                             "test": test})
-    threshold = 0.05 / len(rows)
-    return {"protocol": PROTOCOL,
-            "familywise_tests": len(rows),
-            "familywise_bonferroni_threshold": threshold,
-            "rows": rows,
-            "detections": [(row["label_distribution"],
-                            row["physical_P_zero"], row["tau_over_pi"])
-                           for row in rows if row["test"][
-                               "weak_null_bootstrap_pvalue"] <= threshold]}
+    """The stage-4 analysis loop with this stage's bounded weak-null test."""
+    return additive.analyze_raw(raw, bootstraps, seed, test=weak_null_test,
+                                protocol=PROTOCOL)
 
 
 def main() -> None:

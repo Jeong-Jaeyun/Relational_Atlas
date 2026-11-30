@@ -131,4 +131,4 @@ paired transverse intervention의 exact Aer 전수 atlas는 한쪽 pulse와 $Z$�
 
 [28a 정확 계산](notes/research_result28a_noisy_twirl_2026-11-30.md)은 amplitude damping, phase damping, 읽기 오류와 그 조합(p≤0.03)을 넣은 13개 시나리오 모두에서 판별 구조가 유지됨을 보였다. 사전 판정 5개가 모두 통과했다. 사전 규칙이 고른 조합 잡음 p=0.03에서 [28b 유한 샷](notes/research_result28b_noisy_twirl_shots_2026-11-30.md)(528,482,304회 준비)을 실행했고, 사전 예측 12개와 보조 예측 3개가 모두 통과했다. 26단계 코드 보존 회로로의 확장은 [인수인계 문서](notes/handoff_stage26_code_preserving_extension_2026-11-30.md)를 보면 된다.
 
-현재 전체 회귀 테스트는 `scripts/test.py`에서 184개 통과한다(2026-11-30).
+현재 전체 회귀 테스트는 `scripts/test.py`에서 186개 통과한다(2026-11-30).

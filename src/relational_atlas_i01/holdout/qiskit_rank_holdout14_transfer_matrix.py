@@ -8,11 +8,9 @@ import json
 import numpy as np
 
 from relational_atlas_i01.paths import PROJECT_ROOT
-from relational_atlas_i01.holdout import qiskit_rank_holdout6_clock as stage6
 from relational_atlas_i01.holdout import qiskit_rank_holdout7_noise_stress as stage7
 from relational_atlas_i01.holdout import qiskit_rank_holdout12_intervention_atlas as atlas
 from relational_atlas_i01.holdout._clock_analysis import condition_rows
-from relational_atlas_i01.holdout._clock_postselection import CLOCK_ACCEPTANCE
 
 
 RESULT = PROJECT_ROOT / "results" / "qiskit_rank_holdout14_transfer_matrix.json"

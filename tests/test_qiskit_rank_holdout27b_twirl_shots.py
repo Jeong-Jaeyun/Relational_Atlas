@@ -80,6 +80,18 @@ class SavedResultTests(unittest.TestCase):
                 self.assertAlmostEqual(float(statistic),
                                        stored["wald_chi_square_df3"], places=9)
 
+    def test_shared_analysis_reproduces_the_record(self):
+        # Guards the _twirl_family refactor: the shared analysis must re-derive
+        # every stored field, bootstrap p-values included, from the raw tables.
+        analysis = study.analyze(self.saved["tables"], study.exact_probabilities(),
+                                 self.saved["calibration"])
+        stored = self.saved["analysis"]
+        for key in ("positive_family", "null_predictions", "secondary_direction",
+                    "withheld_by_calibration", "total_preparations"):
+            with self.subTest(field=key):
+                self.assertEqual(json.dumps(analysis[key], sort_keys=True),
+                                 json.dumps(stored[key], sort_keys=True))
+
     def test_recorded_outcome(self):
         analysis = self.saved["analysis"]
         self.assertTrue(self.saved["calibration"]["comparison_passed"])

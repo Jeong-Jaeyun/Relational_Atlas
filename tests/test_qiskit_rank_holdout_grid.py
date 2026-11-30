@@ -3,7 +3,6 @@
 import math
 import unittest
 
-import numpy as np
 
 from relational_atlas_i01.holdout import qiskit_rank_holdout_grid as grid
 

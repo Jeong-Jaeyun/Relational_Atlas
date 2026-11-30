@@ -10,7 +10,6 @@ import numpy as np
 from qiskit import QuantumCircuit, transpile
 from qiskit.circuit import ParameterVector
 from qiskit.circuit.library import DiagonalGate, StatePreparation
-from qiskit.quantum_info import Statevector
 from qiskit_aer import AerSimulator
 
 from relational_atlas_i01.paths import PROJECT_ROOT
@@ -141,28 +140,6 @@ def probabilities(n: int, source: int, return_: int, workers: int,
         acceptance[setting] = values[:1 << system].sum()
     if np.max(np.abs(acceptance - 1 / (1 << clock))) > 1e-10:
         raise AssertionError("clock acceptance changed under a system-only intervention")
-    return joint, acceptance
-
-
-def statevector_probabilities(n: int, source: int, return_: int,
-                              angle: float = ANGLE) -> tuple[np.ndarray, np.ndarray]:
-    """Independent raw-Qiskit statevector crosscheck without gate decomposition."""
-    base, theta, clock = template(n, transpile_circuit=False)
-    labels = 2 * n + 1
-    joint = np.zeros((2, n, labels))
-    acceptance = np.zeros_like(joint)
-    for block, shift in enumerate(SHIFTS):
-        for axis in range(n):
-            for label in range(labels):
-                phases = np.full(n, shift + 2 * math.pi * label / labels)
-                phases[axis] -= grid.BIAS
-                circuit = base.assign_parameters({theta[i]: float(phases[i]) for i in range(n)})
-                circuit = insert_paired_rx(circuit, source, return_, angle)
-                values = Statevector.from_instruction(circuit).probabilities()
-                joint[block, axis, label] = values[0]
-                acceptance[block, axis, label] = values[:1 << (2 * n)].sum()
-    if np.max(np.abs(acceptance - 1 / (1 << clock))) > 1e-10:
-        raise AssertionError("statevector clock acceptance changed")
     return joint, acceptance
 
 

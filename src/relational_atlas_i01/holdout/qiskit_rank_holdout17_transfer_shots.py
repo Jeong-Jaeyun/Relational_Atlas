@@ -12,7 +12,6 @@ from qiskit_aer import AerSimulator
 from relational_atlas_i01.paths import PROJECT_ROOT
 from relational_atlas_i01.holdout import qiskit_rank_holdout3_shots as previous
 from relational_atlas_i01.holdout import qiskit_rank_holdout4b_weaknull as weak
-from relational_atlas_i01.holdout import qiskit_rank_holdout6_clock as stage6
 from relational_atlas_i01.holdout import qiskit_rank_holdout15_dimension_transfer as stage15
 
 
