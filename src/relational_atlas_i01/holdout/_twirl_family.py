@@ -60,16 +60,16 @@ ALLOWED = ("same_support", "different_pair_same_sign",
 # Budget and statistics
 # --------------------------------------------------------------------------
 
-def allocation() -> np.ndarray:
-    return shots3.shot_allocation(SHOTS_PER_LABEL, "skewed")
+def allocation(shots_per_label: int = SHOTS_PER_LABEL) -> np.ndarray:
+    return shots3.shot_allocation(shots_per_label, "skewed")
 
 
-def cell_shots() -> np.ndarray:
-    return np.broadcast_to(allocation(), (2, N, LABELS)).astype(np.int64)
+def cell_shots(shots_per_label: int = SHOTS_PER_LABEL) -> np.ndarray:
+    return np.broadcast_to(allocation(shots_per_label), (2, N, LABELS)).astype(np.int64)
 
 
-def design_weights() -> np.ndarray:
-    alloc = allocation()
+def design_weights(shots_per_label: int = SHOTS_PER_LABEL) -> np.ndarray:
+    alloc = allocation(shots_per_label)
     return alloc / alloc.sum()
 
 
@@ -85,10 +85,11 @@ def contrast(counts: np.ndarray, shots: np.ndarray,
     return delta, variance
 
 
-def exact_contrast(probability: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+def exact_contrast(probability: np.ndarray,
+                   shots_per_label: int = SHOTS_PER_LABEL) -> tuple[np.ndarray, np.ndarray]:
     """Contrast and variance at the design budget from exact probabilities."""
-    shots = cell_shots()
-    return contrast(probability * shots, shots, design_weights())
+    shots = cell_shots(shots_per_label)
+    return contrast(probability * shots, shots, design_weights(shots_per_label))
 
 
 def chi3_survival(values) -> np.ndarray:

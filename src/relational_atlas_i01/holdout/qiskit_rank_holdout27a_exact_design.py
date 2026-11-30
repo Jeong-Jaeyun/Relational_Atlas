@@ -249,22 +249,29 @@ def signed_physical(source: int, return_: int, sign: int) -> tuple:
     return values, transfer_squared
 
 
-def physical_circuit(joint: np.ndarray, source: int, return_: int,
-                     angles: np.ndarray, sign: int) -> QuantumCircuit:
+def physical_evolution(joint: np.ndarray, source: int, return_: int,
+                       angles: np.ndarray, sign: int,
+                       angle: float = graph.ANGLE) -> QuantumCircuit:
     n, cutoff = graph.N, graph.CUTOFF
     system = 2 * cutoff * n
     clock = graph.clock_bits(n, cutoff)
     circuit = QuantumCircuit(system + clock)
     circuit.append(SetStatevector(joint), circuit.qubits)
-    physical.code_preserving_rx(circuit, source, cutoff, graph.ANGLE)
+    physical.code_preserving_rx(circuit, source, cutoff, angle)
     levels = np.arange(1 << clock)
     circuit.append(DiagonalGate(np.exp(1j * graph.TAU * (
         levels + 0.37 * levels * levels / n))), range(system, system + clock))
     circuit.append(DiagonalGate(extension.phase_diagonal(
         n, cutoff, angles, "additive")), range(system))
-    physical.code_preserving_rx(circuit, return_, cutoff, -sign * graph.ANGLE)
+    physical.code_preserving_rx(circuit, return_, cutoff, -sign * angle)
     for bit in range(clock):
         circuit.h(system + bit)
+    return circuit
+
+
+def physical_circuit(joint: np.ndarray, source: int, return_: int,
+                     angles: np.ndarray, sign: int) -> QuantumCircuit:
+    circuit = physical_evolution(joint, source, return_, angles, sign)
     circuit.save_statevector(label="final")
     return circuit
 
