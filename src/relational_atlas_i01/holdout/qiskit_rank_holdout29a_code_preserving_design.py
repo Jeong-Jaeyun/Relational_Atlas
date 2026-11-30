@@ -7,8 +7,8 @@ import json
 import math
 
 import numpy as np
-from qiskit import QuantumCircuit, transpile
-from qiskit.circuit.library import StatePreparation
+from qiskit import QuantumCircuit
+from qiskit.circuit import Gate
 from qiskit_aer import AerSimulator
 from scipy.stats import chi2
 
@@ -107,10 +107,26 @@ def choose_design() -> tuple[dict, dict, dict]:
 
 
 def inverse_readout(reference: np.ndarray) -> QuantumCircuit:
+    """Eliminate the real reference's nonzero words by two-level rotations."""
     circuit = QuantumCircuit(SYSTEM)
-    circuit.append(StatePreparation(reference).inverse(), circuit.qubits)
-    return transpile(circuit, basis_gates=["u3", "cx"], optimization_level=1,
-                     seed_transpiler=0)
+    zero_amplitude = float(reference[0].real)
+    for index in np.flatnonzero(reference[1:]) + 1:
+        occupied = [bit for bit in range(SYSTEM) if int(index) & (1 << bit)]
+        pivot, *others = occupied
+        controls = [bit for bit in range(SYSTEM) if bit != pivot]
+        amplitude = float(reference[index].real)
+        theta = -2 * math.atan2(amplitude, zero_amplitude)
+        # The CNOTs map index to the pivot word and leave zero fixed. The
+        # controlled rotation then acts on just this pair of words.
+        for bit in others:
+            circuit.cx(pivot, bit)
+        circuit.x(controls)
+        circuit.append(Gate("mcry", SYSTEM, [theta]), [*controls, pivot])
+        circuit.x(controls)
+        for bit in reversed(others):
+            circuit.cx(pivot, bit)
+        zero_amplitude = math.hypot(zero_amplitude, amplitude)
+    return circuit
 
 
 def readout_circuit(joint, readout, source, return_, angles, sign, angle):
