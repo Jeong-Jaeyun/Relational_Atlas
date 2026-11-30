@@ -1,0 +1,137 @@
+{
+  "note": "Design scouting only; not a preregistered result.",
+  "circuit": {
+    "n": 3,
+    "cutoff": 2,
+    "clock_bits": 4,
+    "labels": 7,
+    "frozen_angle": 0.83,
+    "tau": 1.5707963267948966
+  },
+  "joint_probability_range_frozen_angle": [
+    0.0013345863696878706,
+    0.003697655340202299
+  ],
+  "max_abs_contrast_frozen_angle_2^20": {
+    "same_bit": {
+      "plus": 5.6718840988869386e-05,
+      "minus": 5.671881877520495e-05,
+      "twirl": 1.1106832413423223e-11
+    },
+    "conjugate": {
+      "plus": 1.9087993227325407e-19,
+      "minus": 1.9087993227325407e-19,
+      "twirl": 1.9087993227325407e-19
+    },
+    "other_same_sign": {
+      "plus": 1.3155724886569483e-05,
+      "minus": 1.3155719802551668e-05,
+      "twirl": 2.7245369487252386e-12
+    },
+    "other_opposite_sign": {
+      "plus": 7.261780293559202e-05,
+      "minus": 7.261778670354766e-05,
+      "twirl": 8.116022351299998e-12
+    }
+  },
+  "lambda_by_budget_frozen_angle": {
+    "2^20": {
+      "total_preparations_12_conditions": 528482304,
+      "S_same_bit": 21.4592970118081,
+      "W_same_bit": 5.239848736509764,
+      "Z_same_bit": 3.6259995406347146e-13,
+      "S_other_same_sign": 1.1800970658098655,
+      "W_other_same_sign": 0.2910369489346918,
+      "Z_other_same_sign": 3.723000695906726e-14,
+      "S_other_opposite_sign": 34.75585226446279,
+      "W_other_opposite_sign": 8.603085958793045,
+      "Z_other_opposite_sign": 2.4055386919010475e-13,
+      "N_conjugate_plus": 7.200752785691607e-29,
+      "N_conjugate_minus": 7.200752785691607e-29,
+      "N_conjugate_twirl": 7.200752785691607e-29
+    },
+    "2^22": {
+      "total_preparations_12_conditions": 2113929216,
+      "S_same_bit": 85.83704996360458,
+      "W_same_bit": 20.959361616889357,
+      "Z_same_bit": 2.4261848517115774e-14,
+      "S_other_same_sign": 4.720380668488004,
+      "W_other_same_sign": 1.164145935333981,
+      "Z_other_same_sign": 2.4910868459142643e-15,
+      "S_other_opposite_sign": 139.0231849404505,
+      "W_other_opposite_sign": 34.41228862732521,
+      "Z_other_opposite_sign": 1.6095654293402067e-14,
+      "N_conjugate_plus": 2.880301114276643e-28,
+      "N_conjugate_minus": 2.880301114276643e-28,
+      "N_conjugate_twirl": 2.880301114276643e-28
+    },
+    "2^24": {
+      "total_preparations_12_conditions": 8455716864,
+      "S_same_bit": 343.3482814417509,
+      "W_same_bit": 83.83746616049585,
+      "Z_same_bit": 3.5967812475313036e-14,
+      "S_other_same_sign": 18.881527161521838,
+      "W_other_same_sign": 4.656584840609238,
+      "Z_other_same_sign": 3.6930050188354975e-15,
+      "S_other_opposite_sign": 556.0928722519466,
+      "W_other_opposite_sign": 137.64918714631096,
+      "Z_other_opposite_sign": 2.386154043552558e-14,
+      "N_conjugate_plus": 1.1521204457106572e-27,
+      "N_conjugate_minus": 1.1521204457106572e-27,
+      "N_conjugate_twirl": 1.1521204457106572e-27
+    },
+    "2^26": {
+      "total_preparations_12_conditions": 33822867456,
+      "S_same_bit": 1373.3930896032355,
+      "W_same_bit": 335.3498559112754,
+      "Z_same_bit": 5.2186798367431e-15,
+      "S_other_same_sign": 75.52610665575128,
+      "W_other_same_sign": 18.626338874875252,
+      "Z_other_same_sign": 5.358253669099889e-16,
+      "S_other_opposite_sign": 2224.371429805866,
+      "W_other_opposite_sign": 550.5967340008681,
+      "Z_other_opposite_sign": 3.4621550968954927e-15,
+      "N_conjugate_plus": 4.6084815822419285e-27,
+      "N_conjugate_minus": 4.6084815822419285e-27,
+      "N_conjugate_twirl": 4.6084815822419285e-27
+    }
+  },
+  "angle_scan": {
+    "0.8300": {
+      "min_W_at_2^20": 0.2910369489346918,
+      "min_S_at_2^20": 1.1800970658098655,
+      "max_Z_at_2^20": 3.6259995406347146e-13,
+      "max_abs_plus_contrast": 7.261780293559202e-05
+    },
+    "1.2000": {
+      "min_W_at_2^20": 0.9197175180457838,
+      "min_S_at_2^20": 3.773154662965757,
+      "max_Z_at_2^20": 5.488260783165213e-12,
+      "max_abs_plus_contrast": 0.0001337214217858595
+    },
+    "1.5708": {
+      "min_W_at_2^20": 1.6448407513365995,
+      "min_S_at_2^20": 6.81603675609937,
+      "max_Z_at_2^20": 3.093544570354445e-11,
+      "max_abs_plus_contrast": 0.00019184772975018927
+    },
+    "2.0000": {
+      "min_W_at_2^20": 1.9151802501044815,
+      "min_S_at_2^20": 7.979718171945578,
+      "max_Z_at_2^20": 1.0261811885704759e-10,
+      "max_abs_plus_contrast": 0.00023626430458818332
+    },
+    "2.4000": {
+      "min_W_at_2^20": 1.455423354087444,
+      "min_S_at_2^20": 6.046134380292761,
+      "max_Z_at_2^20": 1.8956932773355367e-10,
+      "max_abs_plus_contrast": 0.0002610085858909223
+    },
+    "2.8000": {
+      "min_W_at_2^20": 1.0099174972282792,
+      "min_S_at_2^20": 4.210362265341421,
+      "max_Z_at_2^20": 2.56685403788994e-10,
+      "max_abs_plus_contrast": 0.000333878120571403
+    }
+  }
+}
