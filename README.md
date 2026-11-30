@@ -131,4 +131,8 @@ paired transverse intervention의 exact Aer 전수 atlas는 한쪽 pulse와 $Z$�
 
 [28a 정확 계산](notes/research_result28a_noisy_twirl_2026-11-30.md)은 amplitude damping, phase damping, 읽기 오류와 그 조합(p≤0.03)을 넣은 13개 시나리오 모두에서 판별 구조가 유지됨을 보였다. 사전 판정 5개가 모두 통과했다. 사전 규칙이 고른 조합 잡음 p=0.03에서 [28b 유한 샷](notes/research_result28b_noisy_twirl_shots_2026-11-30.md)(528,482,304회 준비)을 실행했고, 사전 예측 12개와 보조 예측 3개가 모두 통과했다. 26단계 코드 보존 회로로의 확장은 [인수인계 문서](notes/handoff_stage26_code_preserving_extension_2026-11-30.md)를 보면 된다.
 
-현재 전체 회귀 테스트는 `scripts/test.py`에서 186개 통과한다(2026-11-30).
+## I01 본연구 29: 코드 보존 회로의 twirl on/off (2026-11-30)
+
+cutoff 2 코드 보존 회로의 [29a 정확 설계](notes/research_result29a_code_preserving_design_2026-11-30.md)는 $\varepsilon=2.0$과 라벨당 $2^{24}$샷을 골랐다. 첫 표본기 파일럿은 최소 기대도수 기준에서 실패했고, 독립 시드와 더 큰 예산의 [29a2 파일럿](notes/research_result29a2_sampler_audit_2026-11-30.md)은 같은 기준을 통과했다. [29b 유한 샷](notes/research_result29b_code_preserving_twirl_shots_2026-11-30.md)은 정확 Aer 확률의 다항 표본 8,455,716,864회 모의 준비에서 양성 6개와 방향 검사 3개를 모두 통과했다. 영 예측은 5/6이었다. 다른 축·같은 부호의 twirl 후 Z2가 $p=0.04030$으로 실패해 전체 확증 판정은 실패다. [29b 원자료](results/qiskit_rank_holdout29b_code_preserving_twirl_shots.json)
+
+전체 회귀 테스트 193개가 `scripts/test.py`에서 통과했다(2026-11-30).
