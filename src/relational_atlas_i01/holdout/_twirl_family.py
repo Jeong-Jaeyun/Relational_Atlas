@@ -1,4 +1,4 @@
-"""Shared machinery for the finite-shot twirl on/off family (stages 27b, 28b).
+"""Shared machinery for the finite-shot twirl on/off family.
 
 A stage module supplies the circuit builder, simulator method and noise model,
 seeds, checkpoint and exact model.  This module holds what the stages share:
@@ -118,10 +118,10 @@ def total_preparations(tables: dict) -> int:
 # Seeds and the twirl split
 # --------------------------------------------------------------------------
 
-def split_table(seed: int) -> dict:
+def split_table(seed: int, shots_per_label: int = SHOTS_PER_LABEL) -> dict:
     """Per-cell number of sigma=+1 shots in the twirl condition."""
     rng = np.random.default_rng(seed)
-    shots = cell_shots()
+    shots = cell_shots(shots_per_label)
     return {name: rng.binomial(shots, 0.5) for name, _, _ in CLASSES}
 
 
@@ -135,9 +135,10 @@ def seed_for(base: int, class_index: int, condition_index: int, label: int,
 # Calibration audit (before acquisition)
 # --------------------------------------------------------------------------
 
-def calibration(exact: dict, seed: int) -> dict:
+def calibration(exact: dict, seed: int, shots_per_label: int = SHOTS_PER_LABEL) -> dict:
     rng = np.random.default_rng(seed)
-    shots, weights, alloc = cell_shots(), design_weights(), allocation()
+    shots = cell_shots(shots_per_label)
+    weights, alloc = design_weights(shots_per_label), allocation(shots_per_label)
     comparison = {}
     for name in ALLOWED:
         probability = exact[name]["plus"]
@@ -182,8 +183,9 @@ def calibration(exact: dict, seed: int) -> dict:
 Builder = Callable[[int, int, np.ndarray, int], object]
 
 
-def sign_tables(condition: str, name: str, splits: dict) -> dict:
-    shots = cell_shots()
+def sign_tables(condition: str, name: str, splits: dict,
+                shots_per_label: int = SHOTS_PER_LABEL) -> dict:
+    shots = cell_shots(shots_per_label)
     if condition == "twirl":
         return {1: splits[name], -1: shots - splits[name]}
     return {1 if condition == "plus" else -1: shots}
@@ -252,6 +254,7 @@ def acquire(*, build: Builder, method: str, noise_model, aer_seed: int,
 
 def analyze(tables: dict, exact: dict, calibrated: dict, *, bootstrap_seed: int,
             direction_reference: dict,
+            shots_per_label: int = SHOTS_PER_LABEL,
             residual_key: str = "standardized_residuals_vs_exact",
             reference_analysis: dict | None = None,
             reference_key: str = "observed_difference_norm_ratio_vs_reference") -> dict:
@@ -262,7 +265,7 @@ def analyze(tables: dict, exact: dict, calibrated: dict, *, bootstrap_seed: int,
     *reference_analysis* (optional) is an earlier run's analysis used for the
     exploratory norm ratio of observed differences.
     """
-    weights, alloc = design_weights(), allocation()
+    weights, alloc = design_weights(shots_per_label), allocation(shots_per_label)
     estimates, exact_contrasts, acceptance = {}, {}, {}
     for name, _, _ in CLASSES:
         for condition in CONDITIONS:
@@ -270,7 +273,8 @@ def analyze(tables: dict, exact: dict, calibrated: dict, *, bootstrap_seed: int,
             if np.any(joint > clock):
                 raise AssertionError("joint count exceeds clock acceptance")
             estimates[(name, condition)] = contrast(joint, shots, weights)
-            exact_contrasts[(name, condition)] = exact_contrast(exact[name][condition])[0]
+            exact_contrasts[(name, condition)] = exact_contrast(exact[name][condition],
+                                                               shots_per_label)[0]
             acceptance[f"{name}/{condition}"] = float(clock.sum() / shots.sum())
 
     positive = {}
