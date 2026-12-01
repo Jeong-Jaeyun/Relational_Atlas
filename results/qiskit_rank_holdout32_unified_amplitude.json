@@ -1,0 +1,387 @@
+{
+  "protocol": "notes/research_protocol32_unified_amplitude_2026-12-01.md",
+  "tolerances": {
+    "C1": 1e-14,
+    "C2": 1e-15,
+    "C3_sparse": 1e-15,
+    "C3_aer": 1e-11,
+    "C4": 1e-15,
+    "C5": 1e-16,
+    "C6": 1e-17,
+    "C8": 1e-16
+  },
+  "criteria": {
+    "C1": {
+      "observed": {
+        "X": 1.1102230246251565e-16,
+        "H_code": 1.1102230246251565e-16,
+        "random_0": 3.1401849173675503e-16,
+        "random_1": 3.1401849173675503e-16,
+        "random_2": 3.510833468576701e-16,
+        "random_3": 2.482534153247273e-16,
+        "random_4": 3.3306690738754696e-16
+      },
+      "passed": true
+    },
+    "C2": {
+      "observed": 6.938893903907228e-17,
+      "passed": true
+    },
+    "C3": {
+      "observed": {
+        "sparse": 5.204170427930421e-18,
+        "aer": 1.474514954580286e-17
+      },
+      "passed": true
+    },
+    "C4": {
+      "observed": 0.0,
+      "passed": true
+    },
+    "C5": {
+      "observed": 0.0,
+      "passed": true
+    },
+    "C6": {
+      "observed": {
+        "cutoff_one": 0.0,
+        "cutoff_two": 9.543996613662703e-20
+      },
+      "passed": true
+    },
+    "C7": {
+      "observed": {
+        "observed": {
+          "cutoff_one_n3": [
+            7,
+            0,
+            2,
+            2
+          ],
+          "cutoff_two_n2": [
+            2,
+            0,
+            0,
+            2
+          ],
+          "cutoff_two_n3": [
+            9,
+            0,
+            2,
+            2
+          ],
+          "cutoff_two_n4": [
+            37,
+            0,
+            8,
+            10
+          ]
+        },
+        "expected": {
+          "cutoff_one_n3": [
+            7,
+            0,
+            2,
+            2
+          ],
+          "cutoff_two_n2": [
+            2,
+            0,
+            0,
+            2
+          ],
+          "cutoff_two_n3": [
+            9,
+            0,
+            2,
+            2
+          ],
+          "cutoff_two_n4": [
+            37,
+            0,
+            8,
+            10
+          ]
+        }
+      },
+      "passed": true
+    },
+    "C8": {
+      "observed": 4.2500725161431774e-17,
+      "passed": true
+    }
+  },
+  "all_preregistered_checks_passed": true,
+  "angle_law": [
+    {
+      "encoding": "cutoff_one",
+      "angle": 0.4,
+      "sign": 1,
+      "max_abs_error": 8.89723407795917e-18,
+      "max_abs_contrast": 0.00030887392710876984
+    },
+    {
+      "encoding": "cutoff_one",
+      "angle": 0.4,
+      "sign": -1,
+      "max_abs_error": 3.0357660829594124e-17,
+      "max_abs_contrast": 0.00030887391668608574
+    },
+    {
+      "encoding": "cutoff_one",
+      "angle": 0.83,
+      "sign": 1,
+      "max_abs_error": 1.9949319973733282e-17,
+      "max_abs_contrast": 0.001109124801601579
+    },
+    {
+      "encoding": "cutoff_one",
+      "angle": 0.83,
+      "sign": -1,
+      "max_abs_error": 2.211772431870429e-17,
+      "max_abs_contrast": 0.0011091246247961141
+    },
+    {
+      "encoding": "cutoff_one",
+      "angle": 1.2,
+      "sign": 1,
+      "max_abs_error": 4.2500725161431774e-17,
+      "max_abs_contrast": 0.0017693622986970471
+    },
+    {
+      "encoding": "cutoff_one",
+      "angle": 1.2,
+      "sign": -1,
+      "max_abs_error": 7.806255641895632e-18,
+      "max_abs_contrast": 0.0017693616186310584
+    },
+    {
+      "encoding": "cutoff_one",
+      "angle": 1.5707963267948966,
+      "sign": 1,
+      "max_abs_error": 1.9081958235744878e-17,
+      "max_abs_contrast": 0.0020368010651081216
+    },
+    {
+      "encoding": "cutoff_one",
+      "angle": 1.5707963267948966,
+      "sign": -1,
+      "max_abs_error": 1.214306433183765e-17,
+      "max_abs_contrast": 0.0020367993924896026
+    },
+    {
+      "encoding": "cutoff_one",
+      "angle": 2.0,
+      "sign": 1,
+      "max_abs_error": 1.0408340855860843e-17,
+      "max_abs_contrast": 0.001684072529858081
+    },
+    {
+      "encoding": "cutoff_one",
+      "angle": 2.0,
+      "sign": -1,
+      "max_abs_error": 1.5829351718288365e-17,
+      "max_abs_contrast": 0.0016840691754687297
+    },
+    {
+      "encoding": "cutoff_one",
+      "angle": 2.8,
+      "sign": 1,
+      "max_abs_error": 5.637851296924623e-18,
+      "max_abs_contrast": 0.00022856688974915058
+    },
+    {
+      "encoding": "cutoff_one",
+      "angle": 2.8,
+      "sign": -1,
+      "max_abs_error": 2.6020852139652106e-17,
+      "max_abs_contrast": 0.00022856058025144156
+    },
+    {
+      "encoding": "cutoff_two",
+      "angle": 0.4,
+      "sign": 1,
+      "max_abs_error": 1.052014920489841e-18,
+      "max_abs_contrast": 1.8886483433152503e-05
+    },
+    {
+      "encoding": "cutoff_two",
+      "angle": 0.4,
+      "sign": -1,
+      "max_abs_error": 7.657177843178875e-19,
+      "max_abs_contrast": 1.888648341989978e-05
+    },
+    {
+      "encoding": "cutoff_two",
+      "angle": 0.83,
+      "sign": 1,
+      "max_abs_error": 9.75781955236954e-19,
+      "max_abs_contrast": 7.261774562701231e-05
+    },
+    {
+      "encoding": "cutoff_two",
+      "angle": 0.83,
+      "sign": -1,
+      "max_abs_error": 1.0537089863843496e-18,
+      "max_abs_contrast": 7.261774434893682e-05
+    },
+    {
+      "encoding": "cutoff_two",
+      "angle": 1.2,
+      "sign": 1,
+      "max_abs_error": 4.0657581468206416e-19,
+      "max_abs_contrast": 0.00013372130126437052
+    },
+    {
+      "encoding": "cutoff_two",
+      "angle": 1.2,
+      "sign": -1,
+      "max_abs_error": 8.131516293641283e-19,
+      "max_abs_contrast": 0.00013372129634837136
+    },
+    {
+      "encoding": "cutoff_two",
+      "angle": 1.5707963267948966,
+      "sign": 1,
+      "max_abs_error": 1.1384122811097797e-18,
+      "max_abs_contrast": 0.00019184752736705685
+    },
+    {
+      "encoding": "cutoff_two",
+      "angle": 1.5707963267948966,
+      "sign": -1,
+      "max_abs_error": 6.2341624917916505e-19,
+      "max_abs_contrast": 0.00019184751527618363
+    },
+    {
+      "encoding": "cutoff_two",
+      "angle": 2.0,
+      "sign": 1,
+      "max_abs_error": 1.3010426069826053e-18,
+      "max_abs_contrast": 0.0002362640006046989
+    },
+    {
+      "encoding": "cutoff_two",
+      "angle": 2.0,
+      "sign": -1,
+      "max_abs_error": 7.182839392716467e-19,
+      "max_abs_contrast": 0.00023626397635679303
+    },
+    {
+      "encoding": "cutoff_two",
+      "angle": 2.8,
+      "sign": 1,
+      "max_abs_error": 1.734723475976807e-18,
+      "max_abs_contrast": 0.00033387815828271394
+    },
+    {
+      "encoding": "cutoff_two",
+      "angle": 2.8,
+      "sign": -1,
+      "max_abs_error": 1.3552527156068805e-18,
+      "max_abs_contrast": 0.00033387820389223964
+    }
+  ],
+  "contrast_parts_at_design_angle": {
+    "cutoff_one": {
+      "same_support": {
+        "interference_contrast": [
+          0.002036800228798866,
+          0.0003286860579112417,
+          0.0003286860579112382
+        ],
+        "transfer_square_contrast": [
+          8.363092492830182e-10,
+          5.974763721966481e-10,
+          5.974763678598394e-10
+        ]
+      },
+      "conjugate_partner": {
+        "interference_contrast": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "transfer_square_contrast": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "different_pair_same_sign": {
+        "interference_contrast": [
+          0.000547436197537378,
+          0.000547436197537378,
+          -0.00019699875947196832
+        ],
+        "transfer_square_contrast": [
+          2.1376878468325894e-10,
+          2.1376878468325894e-10,
+          -1.9944753259972664e-10
+        ]
+      },
+      "different_pair_opposite_sign": {
+        "interference_contrast": [
+          0.0009855251244879095,
+          0.0005090558548962547,
+          -0.0008528343112907102
+        ],
+        "transfer_square_contrast": [
+          3.895121216128568e-10,
+          3.8951212210074776e-10,
+          -3.6341709925679505e-10
+        ]
+      }
+    },
+    "cutoff_two": {
+      "same_support": {
+        "interference_contrast": [
+          -0.00021620536810096813,
+          -5.4659446136972525e-06,
+          -5.465944613697232e-06
+        ],
+        "transfer_square_contrast": [
+          -1.659171275847013e-11,
+          -1.0457660521508323e-11,
+          -1.0457660501179532e-11
+        ]
+      },
+      "conjugate_partner": {
+        "interference_contrast": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "transfer_square_contrast": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "different_pair_same_sign": {
+        "interference_contrast": [
+          2.270936162423742e-05,
+          2.2709361624237393e-05,
+          -1.86745639906192e-05
+        ],
+        "transfer_square_contrast": [
+          4.069993121821533e-12,
+          4.069993121821533e-12,
+          -3.7973275646965496e-12
+        ]
+      },
+      "different_pair_opposite_sign": {
+        "interference_contrast": [
+          -0.00023626398848074608,
+          0.0001539653272000183,
+          -0.00018072529603459757
+        ],
+        "transfer_square_contrast": [
+          -1.2123952644439522e-11,
+          -1.212395269864963e-11,
+          -2.132646652591025e-12
+        ]
+      }
+    }
+  }
+}
