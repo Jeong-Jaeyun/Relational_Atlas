@@ -11,7 +11,10 @@
 > - [사후 검토](posthoc_review29_2026-12-01.md)는 이 실패를 우연 변동으로 해석한다. 근거는 세 가지다: 검정 보정 5.6%/4.85%, 잔차 정상, Z2 방향의 잔존 비율 −0.17±0.13. 가족 단위 기준과 잔존 상한 기준을 사후로 적용하면 통과다. 이 기준은 다음 프로토콜부터 쓴다([사전등록 가이드](../docs/PREREGISTRATION_GUIDE.md)).
 > - [29c](research_result29c_replication_2026-12-01.md)는 새 기준(영 가족 판정, 잔존 상한)으로 29b를 독립 재현했다. 양성·잔존 상한·보정은 통과했지만 N2(켤레 minus)가 p=0.0012로 가족 기준을 넘어 **확증 판정은 다시 실패**다. 사후 파이프라인 영 점검(1,000회)에서 가족 실패율은 5.2%였다. 재실행(29d)은 하지 않는다.
 > - **E3(잡음)는 연기한다.** 16큐비트 밀도행렬은 이 PC에서 Aer가 거부한다(필요 65,536MB, 최대 32,611MB). 필요 사양과 대안은 [30단계 판별](research_result30_e3_feasibility_2026-12-01.md)에 있다.
-> - 다음 할 일은 E4(이론)다. 아래 본문 가운데 E1–E2를 다룬 부분은 계획 당시의 기록으로 남겨 둔다.
+> - **E4(이론)는 끝났다.** [32단계](research_result32_unified_amplitude_2026-12-01.md)가 $G^3=G$ 명제 하나로 두 인코딩을 묶었다(사전 판정 8/8).
+> - **E5(확장)는 정확 구조 검증과 스카우팅까지 끝났다.** [34단계](research_result34_code_preserving_extension_2026-12-01.md)에서 n=4(21큐비트)와 cutoff 3(23큐비트)을 다뤘다. 유한 샷 단계는 아직 없다.
+> - 같은 날 cutoff-1 회로에서 [31a](research_result31a_detector_parity_2026-12-01.md)·[31b](research_result31b_detector_shots_2026-12-01.md)(검출기 패리티와 읽기 오류 누출)와 [33](research_result33_repetition_aliasing_2026-12-01.md)(반복 블록의 표지 에일리어싱)을 마쳤다.
+> - **남은 일은 하드웨어 대기 중인 E3뿐이다.** 아래 본문 가운데 E1–E2를 다룬 부분은 계획 당시의 기록으로 남겨 둔다.
 
 ## 0. 3분 요약 (2026-11-30 작성 당시)
 
@@ -108,13 +111,13 @@ $$\langle r|R_b(-\sigma\varepsilon)\,U\,R_a(\varepsilon)|w\rangle=\langle r|D_bU
 
 cutoff-1 회로에서는 비트 반전 펄스 자체가 (1,1) 같은 무효 단어를 만들 수 있었다는 점이 다르다. 28단계의 유도([28a 프로토콜](research_protocol28a_noisy_twirl_2026-11-30.md)의 "Derivation" 절)를 이 코드에 맞게 다시 하고 나서 예측을 고정해야 한다.
 
-**E4. 이론 정리 (계산 비용이 거의 없다).** $G^3=G$인 생성자에 대해 두 펄스 진폭을 하나의 명제로 쓴다:
+**E4. 이론 정리 (계산 비용이 거의 없다). 완료: [32단계](research_result32_unified_amplitude_2026-12-01.md).** $G^3=G$인 생성자에 대해 두 펄스 진폭을 하나의 명제로 쓴다:
 
 $$\langle r|D_bUD_a|w\rangle+\sigma s^2\langle r|G_bUG_a|w\rangle,\qquad D=I+(c-1)G^2.$$
 
 홀수 항이 사라지는 조건(접근이 지지 집합 $S$를 $S$ 밖으로 보낸다)과, 경로 수가 $G_bG_a$의 연결성으로 정해진다는 점을 함께 적는다. 24–26단계 표와 27a B5 결과를 재현하는지 확인한다. 수정 원고의 "Encoding dependence" 절을 이 명제로 압축할 수 있다.
 
-**E5. 그 밖.** n=4로 확장(경로 수 37/0/8/10, 대비 크기 재계산 필요)하거나 cutoff 3을 시도할 수 있다. 둘 다 E1–E2 이후에 할 일이다.
+**E5. 그 밖.** n=4로 확장(경로 수 37/0/8/10, 대비 크기 재계산 필요)하거나 cutoff 3을 시도할 수 있다. 둘 다 E1–E2 이후에 할 일이다. *정확 단계 완료: [34단계](research_result34_code_preserving_extension_2026-12-01.md). 유한 샷 예산은 그 노트의 스카우팅 표를 본다.*
 
 ## 5. 코드 지도 (재사용할 것)
 
@@ -136,6 +139,10 @@ $$\langle r|D_bUD_a|w\rangle+\sigma s^2\langle r|G_bUG_a|w\rangle,\qquad D=I+(c-
 | `..._29b_code_preserving_twirl_shots.py` | 다항 표본 취득과 앞 단계 재검증(`validated_inputs`). 잡음 확장(E3)은 이 모듈과 28b를 함께 본보기로 삼는다 |
 | `_twirl_family` 설계 도구 (2026-12-01) | `null_family_decision`, `twirl_retention`, `retention_power`, `binomial_calibration_check`, `pilot_shots_for_expected_count`. 쓰는 법은 [사전등록 가이드](../docs/PREREGISTRATION_GUIDE.md)에 있다 |
 | `scripts/posthoc_review29.py` | 29단계 사후 검토(보정 진단, 사후 기준 적용) |
+| `..._29c_replication.py`, `scripts/posthoc_pipeline_null_29c.py` | 새 기준(가족 판정, 잔존 상한, 이항 보정)의 본보기와 취득 경로 전체 영 점검 |
+| `scripts/feasibility_e3_density_matrix.py` | E3 하드웨어 판별(밀도행렬 메모리, Aer 거부, 궤적 비용) |
+| `..._32_unified_amplitude.py` | 부분 반전 생성자(`generator`, `rotation`, `code_active`)와 인코딩 일반 직접 진폭(`direct_grid`, `terms`, `path_counts`). n과 cutoff에 무관하다 |
+| `..._34_code_preserving_extension.py` | 임의 (n, cutoff) 코드 보존 회로의 Aer 상태벡터 회로와 L-라벨 대비·Λ 스카우팅 |
 
 새 실험 모듈은 `qiskit_rank_holdout29a_<이름>.py` 형태로 `holdout/`에 둔다. 파일 이름이 곧 CLI 실행 이름이며, `scripts/run.py <이름>`으로 실행된다. 반드시 `main()`이 있어야 한다(패키지 구조 테스트가 검사한다).
 

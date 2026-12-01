@@ -37,7 +37,7 @@ CPU 병렬 실행에서는 검증된 로컬 기본값 workers 6을 유지하고 
 - 샷이 없는 정확 계산은 회로를 묶어 한 번에 실행한다.
 - 이 개발 PC는 물리 4코어이므로 기대할 수 있는 속도 향상은 약 3배다.
 
-**twirl on/off 계열 새 단계.** 단계 모듈에는 회로 생성 함수, 시뮬레이터 종류와 잡음 모형, 시드, 정확 모형만 두고, 나머지는 `_twirl_family`의 `calibration`, `acquire`, `analyze`를 호출한다(27b, 28b, 29b 참고). 공용 함수를 바꾸면 `tests/test_qiskit_rank_holdout27b_twirl_shots.py`, `..._28b_...`, `..._29b_...`가 저장된 분석을 원시 계수에서 그대로 재현하는지 검사한다.
+**twirl on/off 계열 새 단계.** 단계 모듈에는 회로 생성 함수, 시뮬레이터 종류와 잡음 모형, 시드, 정확 모형만 두고, 나머지는 `_twirl_family`의 `calibration`, `acquire`, `analyze`를 호출한다(27b, 28b, 29b 참고). 공용 함수를 바꾸면 `tests/test_qiskit_rank_holdout27b_twirl_shots.py`, `..._28b_...`, `..._29b_...`, `..._29c_...`, `..._31b_...`가 저장된 분석을 원시 계수에서 그대로 재현하는지 검사한다. 새 단계는 `_twirl_family.seed_set`으로 단계 안팎의 시드 겹침 테스트를 만들어 **취득 전에** 커밋한다. 31b에서 이 검사를 빠뜨려 시드 겹침이 생겼다([사전등록 가이드](PREREGISTRATION_GUIDE.md) 6절).
 
 **새 프로토콜을 쓸 때.** [사전등록 가이드](PREREGISTRATION_GUIDE.md)를 체크리스트로 쓴다. 영 예측 가족 판정(`null_family_decision`), twirl 잔존 상한과 그 검정력(`twirl_retention`, `retention_power`), 보정 이항 판정(`binomial_calibration_check`), 파일럿 예산 계산(`pilot_shots_for_expected_count`)은 `_twirl_family`에 있다.
 
