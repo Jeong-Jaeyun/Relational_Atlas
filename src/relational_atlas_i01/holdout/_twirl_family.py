@@ -134,6 +134,18 @@ def seed_for(base: int, class_index: int, condition_index: int, label: int,
             1_000 * label + 10 * (3 * block + axis) + sign_index)
 
 
+def seed_set(base: int, classes: int, conditions: int, signs: int,
+             labels: int = LABELS, blocks: int = 2, axes: int = N) -> set[int]:
+    """Every :func:`seed_for` value drawn from *base*, for seed-overlap tests.
+
+    The span above *base* exceeds 1e6 as soon as there are two classes, so
+    bases must sit at least 1e7 apart (see docs/PREREGISTRATION_GUIDE.md §6).
+    """
+    return {seed_for(base, k, c, label, block, axis, s)
+            for k in range(classes) for c in range(conditions) for label in range(labels)
+            for block in range(blocks) for axis in range(axes) for s in range(signs)}
+
+
 # --------------------------------------------------------------------------
 # Calibration audit (before acquisition)
 # --------------------------------------------------------------------------
