@@ -30,6 +30,32 @@ class CodePreservingDesignTests(unittest.TestCase):
         self.assertEqual(counts.sum(), stage.PILOT_SHOTS)
         self.assertLess(counts[0], counts[:2].sum())
 
+    def test_readout_gate_class_reproduces_the_stored_exact_grid(self):
+        # The opaque Gate("mcry") was replaced by AerMultiControlledRY on
+        # 2026-12-01; Aer must still return the recorded probabilities exactly.
+        from qiskit_aer import AerSimulator
+        saved = json.loads(stage.RESULT.read_text(encoding="utf-8"))
+        stored = {name: np.asarray(table) for name, table in
+                  saved["exact"]["signed_event_probabilities"].items()}
+        joint, reference = stage.extension.joint_preparation(stage.N, stage.CUTOFF)
+        readout = stage.inverse_readout(reference)
+        gates = {type(item.operation) for item in readout.data
+                 if item.operation.name == "mcry"}
+        self.assertEqual(gates, {stage.AerMultiControlledRY})
+        settings = list(stage.graph.settings(stage.N))[::20]
+        simulator = AerSimulator(method="statevector")
+        for name, _, source, return_ in stage.CLASSES[1:3]:
+            for sign_index, sign in enumerate(stage.SIGNS):
+                for block, axis, label, angles in settings:
+                    circuit = stage.readout_circuit(joint, readout, source, return_,
+                                                    angles, sign, saved["selection"]["angle"])
+                    circuit.save_amplitudes_squared(range(1 << stage.SYSTEM), label="clock_zero")
+                    clock_zero = np.asarray(simulator.run(circuit, shots=1).result()
+                                            .data(0)["clock_zero"])
+                    np.testing.assert_array_equal(
+                        stage.event_probabilities(clock_zero[0], clock_zero.sum()),
+                        stored[name][sign_index, block, axis, label])
+
     def test_stored_aer_grid_and_raw_pilot_reproduce_gate(self):
         saved = json.loads(stage.RESULT.read_text(encoding="utf-8"))
         selection, signed, law = stage.choose_design()

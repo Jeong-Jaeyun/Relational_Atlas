@@ -14,10 +14,13 @@ sequentially or in a process pool.
 from __future__ import annotations
 
 import json
+import math
+from statistics import NormalDist
 import time
 from typing import Callable
 
 import numpy as np
+from scipy.stats import binomtest
 
 from relational_atlas_i01.holdout import qiskit_rank_holdout3_audit as audit3
 from relational_atlas_i01.holdout import qiskit_rank_holdout3_shots as shots3
@@ -135,14 +138,21 @@ def seed_for(base: int, class_index: int, condition_index: int, label: int,
 # Calibration audit (before acquisition)
 # --------------------------------------------------------------------------
 
-def calibration(exact: dict, seed: int, shots_per_label: int = SHOTS_PER_LABEL) -> dict:
+def calibration(exact: dict, seed: int, shots_per_label: int = SHOTS_PER_LABEL, *,
+                comparison_panels: int = CALIBRATION_PANELS,
+                weak_panels: int = CALIBRATION_WEAK_PANELS) -> dict:
+    """Pre-acquisition audit; the panel defaults are those of stages 27b-29b.
+
+    New protocols should raise *weak_panels* (see docs/PREREGISTRATION_GUIDE.md)
+    and may judge rates with :func:`binomial_calibration_check`.
+    """
     rng = np.random.default_rng(seed)
     shots = cell_shots(shots_per_label)
     weights, alloc = design_weights(shots_per_label), allocation(shots_per_label)
     comparison = {}
     for name in ALLOWED:
         probability = exact[name]["plus"]
-        size = (CALIBRATION_PANELS, 2, N, LABELS)
+        size = (comparison_panels, 2, N, LABELS)
         first = rng.binomial(shots, probability, size=size)
         second = rng.binomial(shots, probability, size=size)
         _, pvalues = wald(*contrast(first, shots, weights),
@@ -159,7 +169,7 @@ def calibration(exact: dict, seed: int, shots_per_label: int = SHOTS_PER_LABEL) 
                                    ("same_support_twirl", "same_support", "twirl")):
         probability = exact[name][condition]
         pvalues = []
-        for _ in range(CALIBRATION_WEAK_PANELS):
+        for _ in range(weak_panels):
             first = rng.binomial(alloc, probability[0])
             second = rng.binomial(alloc, probability[1])
             test = weak.weak_null_test(first, second, alloc,
@@ -364,3 +374,104 @@ def analyze(tables: dict, exact: dict, calibrated: dict, *, bootstrap_seed: int,
         "exploratory": exploratory,
         "total_preparations": total_preparations(tables),
     }
+
+
+# --------------------------------------------------------------------------
+# Design aids added after the stage-29 review (2026-12-01).  They leave the
+# frozen analyses of stages 27b-29b unchanged; new protocols may adopt them.
+# --------------------------------------------------------------------------
+
+def null_family_decision(null_predictions: dict, alpha: float = 0.05) -> dict:
+    """Family-level reading of the no-detection predictions (Bonferroni).
+
+    Judging m true nulls each at *alpha* fails with probability about
+    1 - (1 - alpha)**m (26.5% for six at 0.05).  Here the family fails only
+    if some test rejects at alpha / m, so a false failure has probability at
+    most *alpha* when every null is true.
+    """
+    tests = len(null_predictions)
+    threshold = alpha / tests
+    pvalues = {test: row["weak_null_bootstrap_pvalue"]
+               for test, row in null_predictions.items()}
+    rejected = sorted(test for test, value in pvalues.items() if value <= threshold)
+    return {"tests": tests, "alpha": alpha, "threshold": threshold,
+            "smallest_pvalue": min(pvalues.values()), "rejected": rejected,
+            "passed": not rejected}
+
+
+def _retention_terms(delta, variance, reference) -> tuple[float, float]:
+    reference = np.asarray(reference, dtype=float)
+    norm = float(reference @ reference)
+    ratio = float(np.asarray(delta) @ reference) / norm
+    error = math.sqrt(float(np.asarray(variance) @ (reference * reference))) / norm
+    return ratio, error
+
+
+def twirl_retention(tables: dict, exact: dict, *, shots_per_label: int = SHOTS_PER_LABEL,
+                    alpha: float = 0.05, margin: float = 0.5) -> dict:
+    """Upper confidence bound on the share of the contrast that survives the twirl.
+
+    For each allowed class, R = <Delta_twirl, u> / <u, u> with u the exact
+    plus-condition contrast: the interference account predicts R near 0 and a
+    twirl that changes nothing gives R = 1.  The one-sided bound at
+    alpha / (number of classes) must lie below *margin*.  Unlike a
+    non-rejection, a passing bound is evidence with known power
+    (:func:`retention_power`).
+    """
+    weights = design_weights(shots_per_label)
+    z = NormalDist().inv_cdf(1 - alpha / len(ALLOWED))
+    rows = {}
+    for name in ALLOWED:
+        joint, _, shots = pooled(tables[f"{name}/twirl"])
+        delta, variance = contrast(joint, shots, weights)
+        reference = exact_contrast(exact[name]["plus"], shots_per_label)[0]
+        ratio, error = _retention_terms(delta, variance, reference)
+        bound = ratio + z * error
+        rows[name] = {"ratio": ratio, "standard_error": error, "upper_bound": bound,
+                      "passed": bool(bound < margin)}
+    return {"alpha": alpha, "margin": margin, "z": z, "classes": rows,
+            "passed": all(row["passed"] for row in rows.values())}
+
+
+def retention_power(exact: dict, *, shots_per_label: int = SHOTS_PER_LABEL,
+                    alpha: float = 0.05, margin: float = 0.5) -> dict:
+    """Exact-model power of :func:`twirl_retention` before any data exist."""
+    z = NormalDist().inv_cdf(1 - alpha / len(ALLOWED))
+    rows = {}
+    for name in ALLOWED:
+        delta, variance = exact_contrast(exact[name]["twirl"], shots_per_label)
+        reference = exact_contrast(exact[name]["plus"], shots_per_label)[0]
+        ratio, error = _retention_terms(delta, variance, reference)
+        rows[name] = {"expected_ratio": ratio, "standard_error": error,
+                      "power": NormalDist().cdf((margin - ratio) / error - z)}
+    return {"alpha": alpha, "margin": margin, "z": z, "classes": rows,
+            "minimum_power": min(row["power"] for row in rows.values())}
+
+
+def binomial_calibration_check(rejections: int, panels: int, nominal: float = 0.05,
+                               alpha: float = 0.01) -> dict:
+    """Exact two-sided binomial test of a calibration rejection count.
+
+    Replaces fixed acceptance bands such as [0.02, 0.09] at 200 panels, where
+    0.09 already sits 2.6 standard errors above 0.05 yet passes.
+    """
+    pvalue = float(binomtest(rejections, panels, nominal).pvalue)
+    return {"rejections": rejections, "panels": panels, "rate": rejections / panels,
+            "nominal": nominal, "pvalue": pvalue, "passed": bool(pvalue > alpha)}
+
+
+def pilot_shots_for_expected_count(minimum_probability: float, target: float = 16.0,
+                                   start_exponent: int = 10, max_exponent: int = 40) -> int:
+    """Smallest power-of-two shots per cell giving the rarest category *target* counts.
+
+    Computed from the exact probabilities before a pilot is frozen, so a
+    minimum-expected-count criterion cannot fail by construction (as the
+    first stage-29a pilot did: 6.17e-5 x 65,536 = 4.04 < 5).
+    """
+    if not 0 < minimum_probability <= 1:
+        raise ValueError("minimum_probability must lie in (0, 1]")
+    for exponent in range(start_exponent, max_exponent + 1):
+        if minimum_probability * (1 << exponent) >= target:
+            return 1 << exponent
+    raise ValueError("target not reachable within the exponent range")
+

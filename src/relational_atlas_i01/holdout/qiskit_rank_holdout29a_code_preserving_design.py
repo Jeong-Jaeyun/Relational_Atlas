@@ -9,6 +9,7 @@ import math
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.circuit import Gate
+from qiskit.circuit.library import RYGate
 from qiskit_aer import AerSimulator
 from scipy.stats import chi2
 
@@ -106,6 +107,29 @@ def choose_design() -> tuple[dict, dict, dict]:
             "budget_scan": budgets, "selected_budget": selected}, signed, law
 
 
+class AerMultiControlledRY(Gate):
+    """Multi-controlled RY that Aer executes natively under the name ``mcry``.
+
+    Aer reads the last qubit as the target and all others as controls on |1>.
+    Qiskit's own ``RYGate(theta).control(k)`` (name ``c{k}ry``) is not an Aer
+    instruction, and its generic decomposition is what made the original
+    readout too slow.  Unlike a bare ``Gate("mcry", ...)`` this class carries
+    the standard decomposition as its definition, so the transpiler and other
+    simulators can expand it; a test checks that Aer's native ``mcry`` and
+    this definition agree.  Aer receives exactly the instruction used for the
+    recorded stage-29a run.
+    """
+
+    def __init__(self, num_qubits: int, theta: float):
+        super().__init__("mcry", num_qubits, [theta])
+
+    def _define(self) -> None:
+        definition = QuantumCircuit(self.num_qubits)
+        definition.append(RYGate(self.params[0]).control(self.num_qubits - 1),
+                          range(self.num_qubits))
+        self.definition = definition
+
+
 def inverse_readout(reference: np.ndarray) -> QuantumCircuit:
     """Eliminate the real reference's nonzero words by two-level rotations."""
     circuit = QuantumCircuit(SYSTEM)
@@ -121,7 +145,7 @@ def inverse_readout(reference: np.ndarray) -> QuantumCircuit:
         for bit in others:
             circuit.cx(pivot, bit)
         circuit.x(controls)
-        circuit.append(Gate("mcry", SYSTEM, [theta]), [*controls, pivot])
+        circuit.append(AerMultiControlledRY(SYSTEM, theta), [*controls, pivot])
         circuit.x(controls)
         for bit in reversed(others):
             circuit.cx(pivot, bit)
