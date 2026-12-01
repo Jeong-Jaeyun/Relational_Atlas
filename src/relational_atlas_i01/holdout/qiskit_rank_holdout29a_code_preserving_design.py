@@ -130,14 +130,19 @@ class AerMultiControlledRY(Gate):
         self.definition = definition
 
 
-def inverse_readout(reference: np.ndarray) -> QuantumCircuit:
-    """Eliminate the real reference's nonzero words by two-level rotations."""
-    circuit = QuantumCircuit(SYSTEM)
+def inverse_readout(reference: np.ndarray, system: int = SYSTEM) -> QuantumCircuit:
+    """Eliminate the real reference's nonzero words by two-level rotations.
+
+    Each step is an exact two-level rotation between the all-zero word and one
+    reference word, so every other computational word is left fixed.  Stage
+    31a reuses it on the six-qubit cutoff-one register (``system=6``).
+    """
+    circuit = QuantumCircuit(system)
     zero_amplitude = float(reference[0].real)
     for index in np.flatnonzero(reference[1:]) + 1:
-        occupied = [bit for bit in range(SYSTEM) if int(index) & (1 << bit)]
+        occupied = [bit for bit in range(system) if int(index) & (1 << bit)]
         pivot, *others = occupied
-        controls = [bit for bit in range(SYSTEM) if bit != pivot]
+        controls = [bit for bit in range(system) if bit != pivot]
         amplitude = float(reference[index].real)
         theta = -2 * math.atan2(amplitude, zero_amplitude)
         # The CNOTs map index to the pivot word and leave zero fixed. The
@@ -145,7 +150,7 @@ def inverse_readout(reference: np.ndarray) -> QuantumCircuit:
         for bit in others:
             circuit.cx(pivot, bit)
         circuit.x(controls)
-        circuit.append(AerMultiControlledRY(SYSTEM, theta), [*controls, pivot])
+        circuit.append(AerMultiControlledRY(system, theta), [*controls, pivot])
         circuit.x(controls)
         for bit in reversed(others):
             circuit.cx(pivot, bit)
