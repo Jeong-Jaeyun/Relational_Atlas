@@ -1,0 +1,110 @@
+{
+  "note": "Feasibility check, not a preregistered experiment.",
+  "machine": {
+    "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "physical_cores": 4,
+    "logical_cores": 8,
+    "total_memory_GiB": 31.85,
+    "available_memory_GiB_at_run": 20.89
+  },
+  "circuit_qubits": 16,
+  "density_matrix_memory": {
+    "12": {
+      "double_GiB": 0.25,
+      "single_GiB": 0.12
+    },
+    "13": {
+      "double_GiB": 1.0,
+      "single_GiB": 0.5
+    },
+    "14": {
+      "double_GiB": 4.0,
+      "single_GiB": 2.0
+    },
+    "15": {
+      "double_GiB": 16.0,
+      "single_GiB": 8.0
+    },
+    "16": {
+      "double_GiB": 64.0,
+      "single_GiB": 32.0
+    }
+  },
+  "aer_probes": [
+    {
+      "qubits": 13,
+      "precision": "double",
+      "success": true,
+      "status": "COMPLETED",
+      "seconds": 5.432,
+      "required_MiB": 1024,
+      "aer_max_memory_mb": 32611
+    },
+    {
+      "qubits": 14,
+      "precision": "double",
+      "success": true,
+      "status": "COMPLETED",
+      "seconds": 22.872,
+      "required_MiB": 4096,
+      "aer_max_memory_mb": 32611
+    },
+    {
+      "qubits": 16,
+      "precision": "double",
+      "success": false,
+      "status": "ERROR: Insufficient memory to run circuit circuit-48 using the density_matrix simulator. Required memory: 65536M, max memory: 32611M",
+      "seconds": 0.002,
+      "required_MiB": 65536,
+      "aer_max_memory_mb": 32611
+    },
+    {
+      "qubits": 16,
+      "precision": "single",
+      "success": false,
+      "status": "ERROR: Insufficient memory to run circuit circuit-49 using the density_matrix simulator. Required memory: 32768M, max memory: 32611M",
+      "seconds": 0.001,
+      "required_MiB": 32768,
+      "aer_max_memory_mb": 32611
+    }
+  ],
+  "trajectory_alternative": {
+    "circuit": {
+      "qubits": 16,
+      "class": "same_support",
+      "sign": 1,
+      "angle": 2.0,
+      "operations": {
+        "x": 396,
+        "cx": 48,
+        "mcry": 18,
+        "measure": 16,
+        "h": 4,
+        "unitary": 2,
+        "diagonal": 2,
+        "set_statevector": 1,
+        "barrier": 1
+      }
+    },
+    "noise_for_timing_only": "amplitude damping 0.01 then depolarizing 0.01 after every x and h",
+    "single_thread": {
+      "noiseless_sampling": {
+        "shots": 65536,
+        "seconds": 0.349,
+        "microseconds_per_shot": 5.32,
+        "measure_sampling": true
+      },
+      "noisy_trajectories": {
+        "shots": 64,
+        "seconds": 9.225,
+        "microseconds_per_shot": 144144.84,
+        "measure_sampling": false
+      }
+    },
+    "budget_29b_preparations": 8455716864,
+    "noisy_budget_days_single_core": 14107.0,
+    "noisy_budget_days_all_physical_cores": 3526.8
+  },
+  "full_density_matrix_feasible": false,
+  "decision": "defer E3 until a machine can hold the 16-qubit density matrix"
+}
