@@ -71,10 +71,14 @@ def write_record(path: Path, data: dict) -> None:
     staging.replace(path)
 
 
-def acquire(events: dict, splits: dict, checkpoint: Path = CHECKPOINT) -> dict:
-    """Resume per-condition tables pinned to the frozen design and seeds."""
+def acquire(events: dict, splits: dict, checkpoint: Path = CHECKPOINT, *,
+            multinomial_seed: int = MULTINOMIAL_SEED, split_seed: int = SPLIT_SEED) -> dict:
+    """Resume per-condition tables pinned to the frozen design and seeds.
+
+    The seed arguments default to this stage's; stage 29c passes its own.
+    """
     header = {"design_sha256": audit.DESIGN_SHA256, "shots_per_label": SHOTS_PER_LABEL,
-              "multinomial_seed": MULTINOMIAL_SEED, "split_seed": SPLIT_SEED}
+              "multinomial_seed": multinomial_seed, "split_seed": split_seed}
     checkpoint.parent.mkdir(parents=True, exist_ok=True)
     tables = {}
     if checkpoint.exists():
@@ -95,7 +99,7 @@ def acquire(events: dict, splits: dict, checkpoint: Path = CHECKPOINT) -> dict:
                 counts = np.empty_like(sign_probabilities, dtype=np.int64)
                 for block, axis, label in np.ndindex(design.SHAPE):
                     cell = block, axis, label
-                    seed = family.seed_for(MULTINOMIAL_SEED, class_index, condition_index,
+                    seed = family.seed_for(multinomial_seed, class_index, condition_index,
                                            label, block, axis, sign_index)
                     counts[cell] = design.multinomial_events(int(shots[cell]),
                                                              sign_probabilities[cell], seed)
