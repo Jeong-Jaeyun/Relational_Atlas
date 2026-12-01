@@ -4,7 +4,14 @@
 
 ---
 
-## 0. 3분 요약
+> **현황 갱신 (2026-12-01).** E1과 E2는 끝났다.
+> - 29a가 ε=2.0과 라벨당 2²⁴샷을 골랐다.
+> - 29a2가 다항 표본기 동등성 감사를 통과했다.
+> - 29b(8,455,716,864회 모의 준비)에서 양성 6개와 방향 검사 3개는 통과했지만, 영 예측 Z2가 p=0.0403으로 실패해 **확증 판정은 실패**다.
+> - [사후 검토](posthoc_review29_2026-12-01.md)는 이 실패를 우연 변동으로 해석한다. 근거는 세 가지다: 검정 보정 5.6%/4.85%, 잔차 정상, Z2 방향의 잔존 비율 −0.17±0.13. 가족 단위 기준과 잔존 상한 기준을 사후로 적용하면 통과다. 이 기준은 다음 프로토콜부터 쓴다([사전등록 가이드](../docs/PREREGISTRATION_GUIDE.md)).
+> - **다음 할 일은 E3(잡음)과 E4(이론)다.** 아래 본문 가운데 E1–E2를 다룬 부분은 계획 당시의 기록으로 남겨 둔다.
+
+## 0. 3분 요약 (2026-11-30 작성 당시)
 
 - **무엇을 확장하나.** 26단계의 "코드 보존 접근" 회로다. cutoff 2, one-hot 국소 코드, 접근 연산이 유효 코드 안의 0↔±1만 회전한다. 이 회로에서도 cutoff-1 회로(27b)처럼 **부호 반전·twirl 판별을 유한 샷으로 검증**하는 것이 목표다.
 - **지금까지 확인된 것.** 모두 정확 계산이다. 경로 수, 코드 밖 위상에 대한 불변성, 희소 진폭식–Aer 일치(26단계), 부호·twirl 법칙(27a B5)이 확인되었다. 유한 샷 검증과 잡음 검증은 **아직 없다.**
@@ -38,8 +45,8 @@ $$\langle r|R_b(-\sigma\varepsilon)\,U\,R_a(\varepsilon)|w\rangle=\langle r|D_bU
 | 코드 밖 위상 두 연장 사이 차이 | 0 | 26단계 |
 | 접근 직후 코드 밖 확률 | ≤ 2.22×10⁻¹⁶ | 26단계 |
 | 부호 반전 / twirl 법칙 / 켤레 영 (Aer) | 3.5×10⁻¹⁸ / 5.1×10⁻¹⁹ / 1.3×10⁻¹⁹ | [27a 결과](research_result27a_exact_design_2026-11-13.md) B5 |
-| 유한 샷 검정 | **없음** | — |
-| 잡음 아래 거동 | **없음** | — |
+| 유한 샷 검정 | 29b: 양성 6/6, 방향 3/3, 영 5/6 (Z2 p=0.0403 실패, 사후 해석상 우연 변동) | [29b 결과](research_result29b_code_preserving_twirl_shots_2026-11-30.md), [사후 검토](posthoc_review29_2026-12-01.md) |
+| 잡음 아래 거동 | **없음** (E3) | — |
 
 ## 3. 예산 추정 (설계용 정확 계산)
 
@@ -77,21 +84,21 @@ $$\langle r|R_b(-\sigma\varepsilon)\,U\,R_a(\varepsilon)|w\rangle=\langle r|D_bU
 
 ## 4. 권장 확장 경로
 
-**E1. 29a 설계 검증 (샷 없음, 먼저 할 일).**
+**E1. 29a 설계 검증 (샷 없음).** *완료: 29a·29a2.*
 1. 사전 프로토콜에 다음을 적는다: 후보 각도 집합, 선택 규칙, 목표 Λ(≥20), 예산 상한, 검정군.
 2. 선택한 ε에서 부호·twirl 법칙을 Aer로 다시 확인한다(27a B5 방식).
 3. 확률이 정확히 0인 셀이 있는지 확인한다. 약한-null 검정의 logit 적합은 0인 셀에서 깨진다. ε=0.83에서는 0인 셀이 없었다.
 4. 빠른 표본기를 쓸 계획이면 동등성 검사를 넣는다.
 5. 결과를 보고 29b 예산을 고정한다.
 
-**E2. 29b 유한 샷 twirl on/off.** 27b의 검정군을 그대로 쓴다.
+**E2. 29b 유한 샷 twirl on/off.** *완료: 29b, 영 예측 하나 실패.* 27b의 검정군을 그대로 썼다.
 - 양성 6개: 세 클래스의 S와 W, Bonferroni 0.05/6.
 - 영 예측 6개: twirl 후 대비 Z와 켤레 클래스 N, 각각 명목 0.05.
 - 보조 예측: 차이 벡터와 간섭 벡터의 방향 일치.
 - 취득 전 보정 감사.
 - **결정할 것:** 다른 축·같은 부호 클래스의 W가 예산을 지배한다. 이 검정을 남길지(예산 증가), 별도 단일 검정으로 분리할지(18단계처럼)를 프로토콜에서 정한다.
 
-**E3. 잡음 강건성 (28단계와 같은 방식).** 코드 보존 회로에서는 잡음 효과가 cutoff-1과 다를 수 있다.
+**E3. 잡음 강건성 (28단계와 같은 방식). ← 다음 할 일.** 새 프로토콜에서는 영 예측을 [사전등록 가이드](../docs/PREREGISTRATION_GUIDE.md) 2절의 가족 단위 판정과 잔존 상한 검정으로 설계한다. 코드 보존 회로에서는 잡음 효과가 cutoff-1과 다를 수 있다.
 - 코드 보존 접근은 multi-hot 단어를 만들지 않으므로, 유효한 국소 단어는 켜진 비트가 많아야 하나다.
 - 따라서 amplitude damping의 감쇠 Kraus 연산자는 켜진 비트를 끄는 일, 즉 ±j를 0으로 옮기는 일만 하며 **상태는 코드 안에 머문다.**
 - 대신 전하가 ∓j(크기 1 또는 2)만큼 바뀌므로, 섹터를 바꾸는 홀수 경로가 열릴 수 있다.
@@ -121,6 +128,11 @@ $$\langle r|D_bUD_a|w\rangle+\sigma s^2\langle r|G_bUG_a|w\rangle,\qquad D=I+(c-
 | `holdout/_parallel_shots.py` | `run_jobs([(circuit, shots, seed, method, noise_model), ...], processes)`: 회로별 시드를 유지한 프로세스 풀 실행. 순차 실행과 결과가 같은지 `tests/test_parallel_shots.py`에서 확인한다 |
 | `..._4b_weaknull.py` | `weak_null_test(first, second, shots_by_label, bootstraps, rng)` (축 3 × 라벨 7 고정 형태) |
 | `scripts/scout_code_preserving_design.py` | §3의 수치 |
+| `..._29a_code_preserving_design.py` | 코드 보존 회로의 각도·예산 선택, 희소 역준비 판독(`inverse_readout`, `AerMultiControlledRY`), 정확 Aer 사건 확률, 다항 표본기와 Pearson 감사(`multinomial_events`, `pilot_statistics`) |
+| `..._29a2_sampler_audit.py` | 해시로 고정한 29a 설계 위에서 독립 표본기 감사(`frozen_design`) |
+| `..._29b_code_preserving_twirl_shots.py` | 다항 표본 취득과 앞 단계 재검증(`validated_inputs`). 잡음 확장(E3)은 이 모듈과 28b를 함께 본보기로 삼는다 |
+| `_twirl_family` 설계 도구 (2026-12-01) | `null_family_decision`, `twirl_retention`, `retention_power`, `binomial_calibration_check`, `pilot_shots_for_expected_count`. 쓰는 법은 [사전등록 가이드](../docs/PREREGISTRATION_GUIDE.md)에 있다 |
+| `scripts/posthoc_review29.py` | 29단계 사후 검토(보정 진단, 사후 기준 적용) |
 
 새 실험 모듈은 `qiskit_rank_holdout29a_<이름>.py` 형태로 `holdout/`에 둔다. 파일 이름이 곧 CLI 실행 이름이며, `scripts/run.py <이름>`으로 실행된다. 반드시 `main()`이 있어야 한다(패키지 구조 테스트가 검사한다).
 
@@ -144,6 +156,7 @@ $$\langle r|D_bUD_a|w\rangle+\sigma s^2\langle r|G_bUG_a|w\rangle,\qquad D=I+(c-
 - **Windows + Aer 0.17.2.**
   - 합성된 `multiplexer`(StatePreparation)를 그대로 넘기면 접근 위반으로 죽는다. 상태 준비는 `SetStatevector`로 하거나, u3/cx로 transpile한다.
   - 제어 RX 생성자가 내는 `c3rx_o0` 명령을 조립하지 못한다. 26단계처럼 16×16 `UnitaryGate`를 쓴다.
+  - `RYGate(θ).control(11)`(이름 `c11ry`)도 받지 못한다. 다중 제어 RY는 Aer 고유 명령 `mcry`를 쓰는 `AerMultiControlledRY`(29a 모듈)를 쓴다. 이 클래스는 표준 분해를 정의로 갖고 있어 transpile할 수 있다. 이름만 붙인 불투명 `Gate("mcry", ...)`는 쓰지 않는다.
 - **`contrast()`는 횟수를 받는다.** 확률을 넘기면 비율이 p/n이 되어 Λ가 0이 된다. 27b에서 사전 점검이 이 버그를 잡았다. 정확 확률에는 `exact_contrast()`를 쓴다.
 - **시계 수락률.** cutoff-1은 1/4, 코드 보존 회로는 1/16(시계 4비트)이다. 결합 확률과 분산이 작아지는 주된 이유다.
 - **확률 0인 셀.** 27b의 같은 큐비트·σ=−1에는 완전 상쇄로 0인 셀이 두 개 있었다. Wald 비교에는 문제없지만 약한-null 검정에 넣으면 안 된다.
@@ -178,6 +191,9 @@ $env:OPENBLAS_NUM_THREADS='1'; $env:OMP_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1
 위 수치는 단일 프로세스 기준이다. `_parallel_shots`로 병렬화하면 이 PC에서 약 3배 빨라진다(27b 표 하나를 다른 작업과 함께 돌렸을 때 1.9배를 측정했다). 회로를 하나씩 실행할 때의 오버헤드는 별도다(statevector 회로당 1초 미만). 체크포인트 저장과 이어서 실행하는 기능은 27b의 `acquire`를 그대로 따르면 된다.
 
 ## 9. 다음 사람이 결정할 것
+
+*1–3번은 29단계에서 결정되었다: ε=2.0(최소 W 최대화), 다항 표본기와 29a2 동등성 감사, W2를 같은 가족에 유지. 남은 것은 4번(잡음)이다.*
+
 
 1. 각도 ε를 다시 정할지, 그리고 선택 규칙은 무엇으로 할지. 권장은 후보 집합 {1.2, π/2, 2.0, 2.4}에서 최소 W를 최대화하는 것이다.
 2. 예산과 표본기: Aer 직접 샘플링으로 갈지, 동등성 검사를 갖춘 빠른 표본기를 쓸지.

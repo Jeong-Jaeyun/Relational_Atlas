@@ -1,0 +1,208 @@
+{
+  "note": "Post hoc review, not preregistered. Recorded verdicts are unchanged.",
+  "weak_null_type_I_at_29b_budget": {
+    "panels_per_model": 2000,
+    "bootstraps": 999,
+    "seed": 2026120101,
+    "models": {
+      "different_pair_same_sign/twirl": {
+        "rejections": 112,
+        "panels": 2000,
+        "rate": 0.056,
+        "nominal": 0.05,
+        "pvalue": 0.21802358107472325,
+        "passed": true
+      },
+      "conjugate_partner/plus": {
+        "rejections": 97,
+        "panels": 2000,
+        "rate": 0.0485,
+        "nominal": 0.05,
+        "pvalue": 0.7976368509351737,
+        "passed": true
+      }
+    }
+  },
+  "stages": {
+    "27b": {
+      "recorded_null_verdict": true,
+      "null_family_bonferroni": {
+        "tests": 6,
+        "alpha": 0.05,
+        "threshold": 0.008333333333333333,
+        "smallest_pvalue": 0.055694430556944306,
+        "rejected": [],
+        "passed": true
+      },
+      "twirl_retention_margin_0.5": {
+        "alpha": 0.05,
+        "margin": 0.5,
+        "z": 2.128045234184984,
+        "classes": {
+          "same_support": {
+            "ratio": 0.041433199344886075,
+            "standard_error": 0.055922770489196236,
+            "upper_bound": 0.1604393845668408,
+            "passed": true
+          },
+          "different_pair_same_sign": {
+            "ratio": -0.19409527716165403,
+            "standard_error": 0.10777496401943656,
+            "upper_bound": 0.03525472138436608,
+            "passed": true
+          },
+          "different_pair_opposite_sign": {
+            "ratio": 0.09646186290687368,
+            "standard_error": 0.06348576716527717,
+            "upper_bound": 0.2315624471615193,
+            "passed": true
+          }
+        },
+        "passed": true
+      },
+      "retention_power_at_design_budget": {
+        "alpha": 0.05,
+        "margin": 0.5,
+        "z": 2.128045234184984,
+        "classes": {
+          "same_support": {
+            "expected_ratio": 4.802609542952304e-07,
+            "standard_error": 0.05590349928701973,
+            "power": 0.9999999999953172
+          },
+          "different_pair_same_sign": {
+            "expected_ratio": 4.2831144722031444e-07,
+            "standard_error": 0.10776611630603977,
+            "power": 0.9939912162444389
+          },
+          "different_pair_opposite_sign": {
+            "expected_ratio": 4.556779220629275e-07,
+            "standard_error": 0.06343235705447642,
+            "power": 0.9999999956514682
+          }
+        },
+        "minimum_power": 0.9939912162444389
+      }
+    },
+    "28b": {
+      "recorded_null_verdict": true,
+      "null_family_bonferroni": {
+        "tests": 6,
+        "alpha": 0.05,
+        "threshold": 0.008333333333333333,
+        "smallest_pvalue": 0.10648935106489352,
+        "rejected": [],
+        "passed": true
+      },
+      "twirl_retention_margin_0.5": {
+        "alpha": 0.05,
+        "margin": 0.5,
+        "z": 2.128045234184984,
+        "classes": {
+          "same_support": {
+            "ratio": 0.02846222642674247,
+            "standard_error": 0.06636279998654764,
+            "upper_bound": 0.1696852666652865,
+            "passed": true
+          },
+          "different_pair_same_sign": {
+            "ratio": 0.008262143448679657,
+            "standard_error": 0.13812975048420498,
+            "upper_bound": 0.30220850066575305,
+            "passed": true
+          },
+          "different_pair_opposite_sign": {
+            "ratio": -0.02498553384146424,
+            "standard_error": 0.07916954999495451,
+            "upper_bound": 0.14349084971786855,
+            "passed": true
+          }
+        },
+        "passed": true
+      },
+      "retention_power_at_design_budget": {
+        "alpha": 0.05,
+        "margin": 0.5,
+        "z": 2.128045234184984,
+        "classes": {
+          "same_support": {
+            "expected_ratio": 4.5535705506170146e-07,
+            "standard_error": 0.06634235849803953,
+            "power": 0.9999999682422778
+          },
+          "different_pair_same_sign": {
+            "expected_ratio": -0.0014195725883196385,
+            "standard_error": 0.13819092969913166,
+            "power": 0.9332458568974688
+          },
+          "different_pair_opposite_sign": {
+            "expected_ratio": -5.212056930960758e-05,
+            "standard_error": 0.07910785004435672,
+            "power": 0.9999862415285334
+          }
+        },
+        "minimum_power": 0.9332458568974688
+      }
+    },
+    "29b": {
+      "recorded_null_verdict": false,
+      "null_family_bonferroni": {
+        "tests": 6,
+        "alpha": 0.05,
+        "threshold": 0.008333333333333333,
+        "smallest_pvalue": 0.0402959704029597,
+        "rejected": [],
+        "passed": true
+      },
+      "twirl_retention_margin_0.5": {
+        "alpha": 0.05,
+        "margin": 0.5,
+        "z": 2.128045234184984,
+        "classes": {
+          "same_support": {
+            "ratio": 0.0003041880992080646,
+            "standard_error": 0.03986748324452138,
+            "upper_bound": 0.08514399581666149,
+            "passed": true
+          },
+          "different_pair_same_sign": {
+            "ratio": -0.1724483865734142,
+            "standard_error": 0.1252166899182702,
+            "upper_bound": 0.09401839364757966,
+            "passed": true
+          },
+          "different_pair_opposite_sign": {
+            "ratio": -0.005981633987214722,
+            "standard_error": 0.01823281511403923,
+            "upper_bound": 0.032818621321992404,
+            "passed": true
+          }
+        },
+        "passed": true
+      },
+      "retention_power_at_design_budget": {
+        "alpha": 0.05,
+        "margin": 0.5,
+        "z": 2.128045234184984,
+        "classes": {
+          "same_support": {
+            "expected_ratio": 7.908509056076578e-08,
+            "standard_error": 0.03985944392734936,
+            "power": 1.0
+          },
+          "different_pair_same_sign": {
+            "expected_ratio": 1.8531583406011284e-07,
+            "standard_error": 0.12529923201716717,
+            "power": 0.9687266868132638
+          },
+          "different_pair_opposite_sign": {
+            "expected_ratio": 1.2329420787678135e-08,
+            "standard_error": 0.018241636871090563,
+            "power": 1.0
+          }
+        },
+        "minimum_power": 0.9687266868132638
+      }
+    }
+  }
+}

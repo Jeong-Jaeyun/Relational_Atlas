@@ -135,4 +135,11 @@ paired transverse intervention의 exact Aer 전수 atlas는 한쪽 pulse와 $Z$�
 
 cutoff 2 코드 보존 회로의 [29a 정확 설계](notes/research_result29a_code_preserving_design_2026-11-30.md)는 $\varepsilon=2.0$과 라벨당 $2^{24}$샷을 골랐다. 첫 표본기 파일럿은 최소 기대도수 기준에서 실패했고, 독립 시드와 더 큰 예산의 [29a2 파일럿](notes/research_result29a2_sampler_audit_2026-11-30.md)은 같은 기준을 통과했다. [29b 유한 샷](notes/research_result29b_code_preserving_twirl_shots_2026-11-30.md)은 정확 Aer 확률의 다항 표본 8,455,716,864회 모의 준비에서 양성 6개와 방향 검사 3개를 모두 통과했다. 영 예측은 5/6이었다. 다른 축·같은 부호의 twirl 후 Z2가 $p=0.04030$으로 실패해 전체 확증 판정은 실패다. [29b 원자료](results/qiskit_rank_holdout29b_code_preserving_twirl_shots.json)
 
-전체 회귀 테스트 193개가 `scripts/test.py`에서 통과했다(2026-11-30).
+**29단계 사후 검토 (2026-12-01).** [사후 검토](notes/posthoc_review29_2026-12-01.md)는 Z2 실패를 우연 변동으로 해석한다. 근거는 세 가지다.
+- 29b 예산에서 약한-null 검정의 1종 오류율이 5.6%/4.85%로 잘 보정되어 있다.
+- 잔차 분포가 정상이다.
+- Z2의 잔존 비율이 −0.17±0.13으로, 간섭이 남은 모양이 아니다.
+
+이 검토를 바탕으로 영 예측을 가족 단위로 판정하고 twirl 잔존 상한을 검정하는 새 기준을 [사전등록 가이드](docs/PREREGISTRATION_GUIDE.md)에 정했다. 다음 프로토콜부터 적용한다. 기록된 판정은 바꾸지 않았다.
+
+전체 회귀 테스트는 `scripts/test.py`에서 203개 통과한다(2026-12-01).
